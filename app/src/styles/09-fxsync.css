@@ -1,0 +1,5 @@
+
+.sydot{width:10px;height:10px;border-radius:50%;background:#9aa3b2;flex:none;align-self:center;margin-left:auto;margin-right:2px;box-shadow:0 0 0 3px #ffffff14}
+.sydot.ok{background:#22c55e}.sydot.go{background:#f5b301;animation:sypl 1s ease-in-out infinite alternate}.sydot.ko{background:#ef4444}
+nav .sydot+.hamb{margin-left:6px!important}
+@keyframes sypl{to{opacity:.35}}

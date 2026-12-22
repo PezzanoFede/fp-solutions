@@ -1,0 +1,92 @@
+
+/* ---- altri modelli Pro: bollettino ---- */
+.paper.mdl-blu,.paper.mdl-zebra,.paper.mdl-cornice,.paper.mdl-banda,.paper.mdl-antracite,.paper.mdl-arioso{background:#fff}
+.paper.mdl-blu{border-top:14px solid var(--ac,#0777fc)!important}
+.mdl-blu .ph h3{color:#000;border-left:6px solid var(--ac,#0777fc);padding-left:10px}
+.mdl-blu .ph>div{border-bottom:1.5px solid var(--ac,#0777fc)}
+.mdl-blu .f td,.mdl-blu .f th{border-color:var(--acl,#8fb4e6)}
+.mdl-blu .f th{background:var(--ac2,#d9e8fd);border-top:2px solid var(--ac,#0777fc);border-bottom:2px solid var(--ac,#0777fc)}
+.mdl-blu .f .sec td{background:var(--ac3,#eef5ff);border-top:1.5px solid var(--ac,#0777fc)}
+.mdl-blu .f tr.end td{border-bottom:2px solid var(--ac,#0777fc)}
+.mdl-blu .pt,.mdl-blu .pl{border:1.5px solid var(--ac,#0777fc);margin-top:10px}
+.mdl-blu .pt div{border-bottom:1px solid var(--acl2,#c9dcf7)}
+.mdl-blu .pt .big{background:var(--ac2,#d9e8fd);border-top:1.5px solid var(--ac,#0777fc)}
+.mdl-zebra .ph>div{border-bottom:1px solid #888}
+.mdl-zebra .f td,.mdl-zebra .f th{border:0;border-bottom:1px solid #ddd}
+.mdl-zebra .f td[style*="border-left"]{border-left:0!important}
+.mdl-zebra .f tbody tr:nth-child(even) td{background:#f1f1f1}
+.mdl-zebra .f th{background:#fff;border-bottom:2px solid #000;font-weight:700}
+.mdl-zebra .f .sec td{background:#fff!important;border-bottom:1.5px solid #000;padding-top:10px}
+.mdl-zebra .f tr.end td{border-bottom:2px solid #000}
+.mdl-zebra .pt,.mdl-zebra .pl{border:0}
+.mdl-zebra .pt div:nth-child(even){background:#f1f1f1}
+.mdl-zebra .pt .big{border-top:2px solid #000;border-bottom:2px solid #000;background:#fff!important}
+.paper.mdl-cornice{outline:2.5px solid #000;outline-offset:-14px;border-radius:2px}
+.mdl-cornice .ph{border-bottom:2px solid #000;padding-bottom:8px}
+.mdl-cornice .ph>div{border-bottom:1px solid #666}
+.mdl-cornice table.f{border:2px solid #000;border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.mdl-cornice .f td,.mdl-cornice .f th{border:0;border-bottom:1px solid #bbb;border-right:1px solid #bbb}
+.mdl-cornice .f tr>*:last-child{border-right:0}
+.mdl-cornice .f th{border-bottom:2px solid #000}
+.mdl-cornice .f .sec td{border-top:2px solid #000}
+.mdl-cornice .f tr.end td{border-bottom:0}
+.mdl-cornice .f td[style*="border-left"]{border-left:1px solid #bbb!important}
+.mdl-cornice .pt,.mdl-cornice .pl{border:2px solid #000;border-radius:10px;margin-top:10px;overflow:hidden}
+.mdl-cornice .pt div{border-bottom:1px solid #ccc}
+.mdl-cornice .pt .big{border-top:2px solid #000}
+.paper.mdl-banda{box-shadow:inset 16px 0 0 var(--ac,#0777fc)!important;padding-left:44px!important}
+.mdl-banda .ph h3{font-size:1.15em;letter-spacing:1px}
+.mdl-banda .ph>div{border-bottom:1px solid #000}
+.mdl-banda .f td,.mdl-banda .f th{border-color:#777}
+.mdl-banda .f th{border-top:2px solid #000;border-bottom:2px solid #000}
+.mdl-banda .f .sec td:first-child{box-shadow:inset 5px 0 0 var(--ac,#0777fc);padding-left:10px}
+.mdl-banda .pt .big{box-shadow:inset 5px 0 0 var(--ac,#0777fc)}
+.mdl-antracite .ph h3{background:#cfcfcf;padding:6px 10px}
+.mdl-antracite .ph>div{border-bottom:1.5px solid #444}
+.mdl-antracite .f td,.mdl-antracite .f th{border-color:#444}
+.mdl-antracite .f th{background:#cfcfcf;font-weight:700}
+.mdl-antracite .f .sec td{background:#e4e4e4;font-weight:700}
+.mdl-antracite .pt,.mdl-antracite .pl{border-color:#444}
+.mdl-antracite .pt .big{background:#cfcfcf}
+.mdl-arioso .ph{gap:12px 22px;margin-bottom:18px}
+.mdl-arioso .ph>div{border-bottom:1px solid #bbb}
+.mdl-arioso .f td,.mdl-arioso .f th{height:34px;border:0;border-bottom:1px solid #e2e2e2;padding:3px 7px}
+.mdl-arioso .f td[style*="border-left"]{border-left:0!important}
+.mdl-arioso .f th{border-bottom:1px solid #000;font-weight:400;letter-spacing:.4px}
+.mdl-arioso .f .sec td{border-bottom:1px solid #000;padding-top:16px;font-weight:700}
+.mdl-arioso .pt,.mdl-arioso .pl{border:0;margin-top:18px}
+.mdl-arioso .pt div{border-bottom:1px solid #eee;padding:6px 8px}
+.mdl-arioso .pt .big{border-top:1px solid #000;border-bottom:1px solid #000}
+.mdl-blu .pl p,.mdl-zebra .pl p,.mdl-cornice .pl p,.mdl-banda .pl p,.mdl-antracite .pl p,.mdl-arioso .pl p{background:repeating-linear-gradient(transparent 0 33px,#ccd5e3 33px 34px)}
+/* ---- altri modelli Pro: fattura ---- */
+.sheet.mdl-blu{border-top:14px solid var(--ac,#0777fc)!important}
+.sheet.mdl-blu th{background:var(--ac2,#d9e8fd);border-top:2px solid var(--ac,#0777fc);border-bottom:2px solid var(--ac,#0777fc);padding:6px 4px}
+.sheet.mdl-blu .ln td{border-bottom:1px solid var(--acl2,#c9dcf7)}
+.sheet.mdl-blu .tot.first td{border-top:2px solid var(--ac,#0777fc)}
+.sheet.mdl-blu .box td{background:var(--ac2,#d9e8fd);border-color:var(--ac,#0777fc)!important}
+.sheet.mdl-blu .to{border-left:5px solid var(--ac,#0777fc);padding-left:12px}
+.sheet.mdl-zebra th{border-bottom:2px solid #000;padding:6px 4px}
+.sheet.mdl-zebra .ln:nth-child(even) td{background:#f1f1f1}
+.sheet.mdl-zebra .ln td{border-bottom:1px solid #e2e2e2}
+.sheet.mdl-zebra .tot.first td{border-top:2px solid #000}
+.sheet.mdl-zebra .box td{border:0!important;border-top:2px solid #000!important;border-bottom:2px solid #000!important;background:#f1f1f1}
+.sheet.mdl-cornice{outline:2.5px solid #000;outline-offset:-16px}
+.sheet.mdl-cornice table{border:2px solid #000;border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.sheet.mdl-cornice th{border-bottom:2px solid #000;padding:6px 4px}
+.sheet.mdl-cornice .ln td{border-bottom:1px solid #ccc}
+.sheet.mdl-cornice .box td{border:0!important;border-top:2px solid #000!important;border-bottom:2px solid #000!important}.sheet.mdl-cornice .box td:first-child{border-left:2px solid #000!important}.sheet.mdl-cornice .box td:last-child{border-right:2px solid #000!important}
+.sheet.mdl-cornice .to{border:2px solid #000;border-radius:10px;padding:10px 12px;width:270px}
+.sheet.mdl-banda{box-shadow:inset 16px 0 0 var(--ac,#0777fc)!important}
+.sheet.mdl-banda th{border-top:2px solid #000;border-bottom:2px solid #000;padding:6px 4px}
+.sheet.mdl-banda .tot.first td{border-top:2px solid #000}
+.sheet.mdl-banda .box td{border:0!important;border-top:2px solid #000!important;border-bottom:2px solid #000!important}.sheet.mdl-banda .box td:first-child{box-shadow:inset 5px 0 0 var(--ac,#0777fc);padding-left:9px}
+.sheet.mdl-antracite th{background:#cfcfcf;padding:6px 4px;border-bottom:1.5px solid #444}
+.sheet.mdl-antracite .ln td{border-bottom:1px solid #bbb}
+.sheet.mdl-antracite .tot.first td{border-top:1.5px solid #444}
+.sheet.mdl-antracite .box td{background:#cfcfcf;border-color:#444!important}
+.sheet.mdl-antracite .to{background:#ececec;padding:10px 12px;width:270px}
+.sheet.mdl-arioso .ln td{height:44px;border-bottom:1px solid #eee}
+.sheet.mdl-arioso .tot td{height:40px}
+.sheet.mdl-arioso th{border-bottom:1px solid #000;font-weight:400;letter-spacing:.4px;padding-bottom:8px}
+.sheet.mdl-arioso .box td{border:0!important;border-top:1px solid #000!important;border-bottom:1px solid #000!important}
+.sheet.mdl-arioso table{margin-top:56px}

@@ -1,0 +1,97 @@
+
+/* ---- modelli Pro: bollettino ---- */
+.paper.mdl-moderno,.paper.mdl-essenziale,.paper.mdl-griglia,.paper.mdl-elegante,.paper.mdl-compatto{background:#fff}
+.mdl-moderno .ph h3{background:var(--ac2,#e9eff8);padding:6px 10px;border-radius:6px;letter-spacing:.5px}
+.mdl-moderno .ph>div{border-bottom:1px solid var(--acl,#b9c6da)}
+.mdl-moderno table.f{border:1px solid var(--acl,#b9c6da);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.mdl-moderno .f td,.mdl-moderno .f th{border:0;border-bottom:1px solid var(--acl2,#dde4ef);border-right:1px solid var(--acl2,#e8edf5)}
+.mdl-moderno .f th{background:var(--ac2,#e9eff8);font-weight:700}
+.mdl-moderno .f .sec td{background:var(--ac3,#f3f6fb);border-top:0}
+.mdl-moderno .f tr.end td{border-bottom:0}
+.mdl-moderno .f td[style*="border-left"]{border-left:1px solid var(--acl2,#dde4ef)!important}
+.mdl-moderno .pt,.mdl-moderno .pl{border:1px solid var(--acl,#b9c6da);border-radius:8px;margin-top:10px}
+.mdl-moderno .pt div{border-bottom:1px solid var(--acl2,#e6ebf3)}
+.mdl-moderno .pt .big{background:var(--ac2,#e9eff8);border-top:0}
+.mdl-moderno .pl p,.mdl-essenziale .pl p,.mdl-griglia .pl p,.mdl-elegante .pl p,.mdl-compatto .pl p{background:repeating-linear-gradient(transparent 0 33px,#ccd5e3 33px 34px)}
+.mdl-essenziale .ph>div{border-bottom:1px solid #999}
+.mdl-essenziale .f td,.mdl-essenziale .f th{border:0;border-bottom:1px solid #e2e2e2}
+.mdl-essenziale .f th{border-bottom:1.5px solid #000;font-weight:700;text-transform:uppercase;font-size:11px!important;letter-spacing:.6px}
+.mdl-essenziale .f .sec td{border-top:0;padding-top:14px;letter-spacing:1px}
+.mdl-essenziale .f td[style*="border-left"]{border-left:0!important}
+.mdl-essenziale .f tr.end td{border-bottom:1.5px solid #000}
+.mdl-essenziale .pt,.mdl-essenziale .pl{border:0}
+.mdl-essenziale .pt div{border-bottom:1px solid #eee}
+.mdl-essenziale .pt .big{border-top:1.5px solid #000;border-bottom:1.5px solid #000}
+.mdl-essenziale .pl{padding:10px 0 0}
+.mdl-griglia .ph{border:1px solid #000;padding:6px 8px;gap:6px 14px}
+.mdl-griglia .ph>div{border-bottom:1px solid #000}
+.mdl-griglia .f td,.mdl-griglia .f th{border:1px solid #000;height:28px}
+.mdl-griglia .f th{background:#e6e6e6;font-weight:700}
+.mdl-griglia .f .sec td{background:#f2f2f2}
+.mdl-griglia .f td[style*="border-left"]{border-left:1px solid #000!important}
+.mdl-griglia .f td[style*="border-right:0"]{border-right:1px solid #000!important}
+.mdl-griglia .pt,.mdl-griglia .pl{border:1px solid #000;border-top:0}
+.mdl-griglia .pt div{border-bottom:1px solid #000}
+.mdl-griglia .pt .big{background:#e6e6e6;border-top:0}
+.mdl-elegante .dnome,.mdl-elegante .logo{margin-left:auto;margin-right:auto;text-align:center}
+.mdl-elegante .ph h3{text-align:center;letter-spacing:4px;border-top:3px double #000;border-bottom:3px double #000;padding:6px 0;margin-bottom:6px}
+.mdl-elegante .ph>div{border-bottom:1px solid #777}
+.mdl-elegante table.f{border-top:3px double #000;border-bottom:3px double #000}
+.mdl-elegante .f td,.mdl-elegante .f th{border-left:1px solid #aaa;border-right:1px solid #aaa;border-bottom:1px solid #e0e0e0}
+.mdl-elegante .f th{border-top:0;border-bottom:1px solid #000;font-style:italic}
+.mdl-elegante .f .sec td{border-top:1px solid #777;font-style:italic;letter-spacing:1px}
+.mdl-elegante .f td[style*="border-left"]{border-left:1px solid #aaa!important}
+.mdl-elegante .f tr.end td{border-bottom:0}
+.mdl-elegante .f tr>*:first-child{border-left:0}.mdl-elegante .f tr>*:last-child{border-right:0}
+.mdl-elegante .pt,.mdl-elegante .pl{border:0;border-bottom:3px double #000}
+.mdl-elegante .pt div{border-bottom:1px solid #e0e0e0}
+.mdl-elegante .pt .big{border-top:1px solid #000;font-style:italic}
+.mdl-compatto{padding:12px 18px 16px!important}
+.mdl-compatto .pno{font-size:20px}
+.mdl-compatto .ph{margin:0 0 8px}
+.mdl-compatto .f td,.mdl-compatto .f th{height:24px;padding:1px 4px;border-left-width:1px;border-right-width:1px}
+.mdl-compatto .f th{border-top-width:1px;border-bottom-width:1px}
+.mdl-compatto .f .sec td{border-top-width:1px}
+.mdl-compatto .f tr.end td{border-bottom-width:1px}
+.mdl-compatto .pt,.mdl-compatto .pl{border-width:1px}
+.mdl-compatto .pt div{padding:3px 8px}
+.mdl-compatto .pl p{min-height:100px}
+/* ---- modelli Pro: fattura ---- */
+.sheet.mdl-moderno th{background:var(--ac2,#e9eff8);border-bottom:0;padding:6px 4px}
+.sheet.mdl-moderno .ln td{border-bottom:1px solid var(--acl2,#e3e9f2)}
+.sheet.mdl-moderno .tot.first td{border-top:1px solid var(--acl,#b9c6da)}
+.sheet.mdl-moderno .box td{background:var(--ac2,#e9eff8);border-color:var(--acl,#b9c6da)!important}
+.sheet.mdl-moderno .to{background:var(--ac3,#f3f6fb);padding:10px 12px;border-radius:8px;width:270px}
+.sheet.mdl-essenziale .wm{display:none}
+.sheet.mdl-essenziale th{border-bottom:1px solid #000;text-transform:uppercase;font-size:11px!important;letter-spacing:.6px}
+.sheet.mdl-essenziale .tot.first td{border-top:1px solid #000}
+.sheet.mdl-essenziale .box td{border:0!important;border-top:1.5px solid #000!important;border-bottom:1.5px solid #000!important}
+.sheet.mdl-griglia table{border-collapse:collapse}
+.sheet.mdl-griglia th{background:#e6e6e6;border:1px solid #000;padding:5px 4px}
+.sheet.mdl-griglia .ln td{border:1px solid #000;height:34px}
+.sheet.mdl-griglia .tot td{border:1px solid #000;height:34px}
+.sheet.mdl-griglia .box td{background:#e6e6e6;border:1px solid #000!important}
+.sheet.mdl-elegante .lg{display:block;margin:0 auto}
+.sheet.mdl-elegante table{border-top:3px double #000}
+.sheet.mdl-elegante th{font-style:italic;border-bottom:1px solid #000;padding-top:6px}
+.sheet.mdl-elegante .tot.first td{border-top:1px solid #000}
+.sheet.mdl-elegante .box td{border:0!important;border-top:3px double #000!important;border-bottom:3px double #000!important}
+.sheet.mdl-elegante .ft{letter-spacing:.5px}
+.sheet.mdl-compatto{padding:36px 44px 30px 36px}
+.sheet.mdl-compatto .to{margin-top:48px}
+.sheet.mdl-compatto .dt{margin-top:20px}
+.sheet.mdl-compatto table{margin-top:30px}
+.sheet.mdl-compatto .ln td{height:30px}
+.sheet.mdl-compatto .tot td{height:30px}
+/* ---- finestra modelli ---- */
+.mdlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:6px}
+.mdlc{position:relative;border:2px solid #ffffff22;border-radius:12px;background:#ffffff0d;padding:8px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.mdlc.on{border-color:#0777fc;box-shadow:0 0 0 3px #0777fc44}
+.mdlc .th{height:200px;overflow:hidden;border-radius:6px;background:#fff;position:relative;pointer-events:none}
+.mdlc .th *{font-family:Arial,Helvetica,sans-serif!important;color:#000!important}.mdlc .th .paper .ek,.mdlc .th .paper .hw,.mdlc .th .paper .v{font-size:17.74px!important}.mdlc .th .sheet .ek,.mdlc .th .sheet .v{font-size:14.67px!important}
+.mdlc .th>div{position:absolute;left:0;top:0;transform-origin:0 0;margin:0!important;box-shadow:none!important}
+.mdlc b{display:block;margin-top:8px;font-size:15px}
+.mdlc small{display:block;opacity:.75;font-size:12px;line-height:1.3;margin-top:2px}
+.mdlc .tag{position:absolute;top:14px;right:14px;background:#0777fc;color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700}
+.mdlc .lk{position:absolute;inset:8px 8px auto 8px;height:200px;border-radius:6px;background:#0008;display:flex;align-items:center;justify-content:center}
+.mdlc .lk svg{width:34px;height:34px;stroke:#fff}

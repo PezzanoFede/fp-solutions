@@ -1,0 +1,7 @@
+
+.ek{display:inline-block;min-width:2.6em;min-height:1em;padding:0 2px;border-bottom:1.5px dashed #0777fc80;border-radius:3px;outline:none;cursor:text;vertical-align:bottom;-webkit-user-select:text;user-select:text}
+td>.ek{display:block;width:100%;min-width:0;box-sizing:border-box;border-bottom-color:#0777fc40}
+.ek.ml{display:block;min-height:3em;white-space:pre-wrap}
+.ek:hover{background:#0777fc12}.ek:focus{background:#0777fc22;border-bottom-style:solid;border-bottom-color:#0777fc;box-shadow:0 0 0 2px #0777fc33}
+.ekhint{margin:2px 2px 8px;font-size:13px;color:var(--mut,#6b7280);display:flex;gap:6px;align-items:center}
+.ekhint svg{width:16px;height:16px;flex:none;stroke:#0777fc}

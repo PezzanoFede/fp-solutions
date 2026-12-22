@@ -1,0 +1,6 @@
+#paper{--pt:17.74px}#sheet{--pt:14.67px}
+#paper,#paper *,#sheet,#sheet *{color:#000!important}
+#paper .ek,#paper .hw,#paper .v,#paper .tf,#paper .tf *,#paper .pl p,
+#sheet .ek,#sheet .hw,#sheet .v,#sheet .tf,#sheet .tf *,#sheet td,#sheet th,
+#paper .lay,#paper .lay *,#sheet .lay,#sheet .lay *{font-size:var(--pt)!important}
+#paper .ek,#sheet .ek{line-height:1.2}

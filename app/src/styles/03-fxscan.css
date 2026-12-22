@@ -1,0 +1,16 @@
+
+.scanbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 10px;min-height:54px;font-size:16px;border:0;color:#fff;background:linear-gradient(120deg,#000 0%,#06224a 55%,#0777fc 130%);box-shadow:0 12px 26px -14px #0777fc,inset 0 0 0 1px #0777fc77;border-radius:14px;position:relative;overflow:hidden}
+.scanbtn .ic{width:22px;height:22px;color:#7cc4ff}
+.scanbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff30 48%,transparent 66%);background-size:250% 100%;animation:scansh 3.2s ease-in-out infinite}
+@keyframes scansh{from{background-position:130% 0}to{background-position:-60% 0}}
+.scanbtn .sb{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:#0777fc;color:#fff}
+.scanbtn.locked .sb{background:#ffffff26}
+.scanpick{display:grid;gap:8px;margin-top:12px}.scanpick label.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:16px;color:var(--acc)}
+.scanpick label.btn.pri{background:linear-gradient(135deg,#0777fc,#1f95ff);color:#fff;border-color:transparent}
+.scanpick input{position:absolute;width:1px;height:1px;opacity:0}
+.scanwait{display:grid;place-items:center;gap:14px;padding:26px 0 10px;text-align:center}
+.scanwait img{max-width:70%;max-height:180px;border-radius:8px;box-shadow:0 10px 30px -10px #0008;position:relative}
+.scanimg{position:relative;display:inline-block;overflow:hidden;border-radius:8px}
+.scanimg::after{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:#22b5ff;box-shadow:0 0 18px 4px #0777fc;animation:scanline 1.6s ease-in-out infinite alternate}
+@keyframes scanline{to{top:calc(100% - 3px)}}
+.scanok{margin:6px 0 0;padding:0;list-style:none}.scanok li{padding:4px 0 4px 22px;position:relative}.scanok li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:#3ddc84}

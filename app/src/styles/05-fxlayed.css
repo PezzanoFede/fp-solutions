@@ -1,0 +1,18 @@
+
+.layed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0f17;color:#e9eef8;inset:0}
+.layed[open]{display:flex;flex-direction:column}
+.layed .lh2{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px}.layed .lh2 b{font-size:18px}
+.layed .lbody{flex:1;overflow:auto;padding:4px 12px 14px;-webkit-overflow-scrolling:touch}
+.layed .lhint{margin:0 2px 10px;font-size:13px;color:#aab4c8}
+.layed .lcard{background:#151c2a;border:1px solid #ffffff1a;border-radius:14px;padding:10px;margin:0 0 10px}
+.layed .lct{display:flex;align-items:center;gap:6px;margin-bottom:8px}.layed .lct b{flex:1;font-size:14px;color:#7fb4ff}
+.layed .lrow{display:flex;gap:6px;align-items:center;margin:5px 0}
+.layed input,.layed select,.layed textarea{min-width:0;background:#0b0f17;color:#fff;border:1px solid #ffffff2e;border-radius:9px;padding:8px 9px;font:15px inherit;font-family:inherit}
+.layed .lrow input{flex:1.1}.layed .lrow select{flex:1}
+.layed textarea{width:100%;min-height:70px;box-sizing:border-box}
+.layed .lsub{font-size:12px;font-weight:700;color:#aab4c8;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.layed button{border:1px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:9px;padding:7px 10px;font:600 13px inherit;font-family:inherit;flex:none}
+.layed button.x{color:#ff8a8a;border-color:#ff8a8a55;padding:7px 9px}
+.layed button.add{width:100%;margin-top:4px;color:#7fb4ff;border-style:dashed}
+.layed .lfoot{display:flex;gap:10px;padding:8px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #ffffff1a}
+.layed .lfoot button{flex:1;padding:12px;font-size:15px}.layed .lfoot button.pri{background:linear-gradient(135deg,#0777fc,#0667db);border-color:#0777fc}

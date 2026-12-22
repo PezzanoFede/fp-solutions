@@ -1,0 +1,31 @@
+# Pubblica app e sito su Cloudflare Pages a ogni push sul ramo main.
+# Servono due secret del repository (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  – token con permessi Cloudflare Pages: Edit
+#   CLOUDFLARE_ACCOUNT_ID – ID dell'account Cloudflare
+name: Pubblica su Cloudflare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: App clienti (fpsolutions)
+        run: npx wrangler pages deploy dist/app --project-name fpsolutions --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Sito di vendita (fpsolutions-sito)
+        run: npx wrangler pages deploy dist/site --project-name fpsolutions-sito --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

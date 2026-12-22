@@ -1,0 +1,6 @@
+
+.sheet .ek{font-family:inherit!important;font-size:inherit!important;color:inherit!important;line-height:inherit}
+.sheet .ek.ml{min-height:1.4em}
+.sheet td.t>.ek,.sheet td.p>.ek,.sheet td.q>.ek{text-align:right}
+.sheet tr.nuova td{color:#888}
+.sheet td.s,.lay td.c{white-space:nowrap}.sheet td.s>.ek,.lay td.c>.ek{display:inline-block;width:auto;min-width:1.8em}

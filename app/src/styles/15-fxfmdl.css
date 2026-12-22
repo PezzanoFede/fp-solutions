@@ -1,0 +1,26 @@
+
+/* ---- modelli solo fattura ---- */
+.sheet.fmdl-sinistra .to{margin:70px auto 0 12px}
+.sheet.fmdl-sinistra .dt{margin:34px auto 0 12px}
+.sheet.fmdl-affiancato .to{position:absolute;top:56px;right:60px;margin:0}
+.sheet.fmdl-affiancato .dt{position:absolute;top:200px;right:60px;margin:0}
+.sheet.fmdl-affiancato table{margin-top:170px}
+.sheet.fmdl-finestra .to{margin:110px 0 0 auto;width:300px;border:1px solid #9aa;border-radius:4px;padding:12px 14px}
+.sheet.fmdl-finestra .dt{width:300px;margin-top:26px}
+.sheet.fmdl-titolo .dt::after{content:"FATTURA";display:block;font:700 30px Arial,Helvetica,sans-serif;letter-spacing:3px;margin:34px 0 0 -426px;width:600px}
+.sheet.fmdl-titolo .dt{margin-top:30px}
+.sheet.fmdl-titolo table{margin-top:24px}
+.sheet.fmdl-evidenza .tot td{border-top:0}
+.sheet.fmdl-evidenza .tot.first td:not(:first-child){border-top:1.5px solid var(--ac,#0777fc)}
+.sheet.fmdl-evidenza .box td{background:var(--ac2,#e3efff);border-top:2.5px solid var(--ac,#0777fc)!important;border-bottom:2.5px solid var(--ac,#0777fc)!important;height:44px}
+.sheet.fmdl-evidenza .box td:first-child{border:0!important;background:none}
+.sheet.fmdl-evidenza .box td:nth-child(2){border-left:2.5px solid var(--ac,#0777fc)!important}
+.sheet.fmdl-evidenza .box td:last-child{border-right:2.5px solid var(--ac,#0777fc)!important}
+.sheet.fmdl-righeblu th{border-bottom:2px solid var(--ac,#0777fc)}
+.sheet.fmdl-righeblu .ln td{border-bottom:1px solid var(--acl,#b9d3f7)}
+.sheet.fmdl-righeblu .ln td:first-child{border-bottom:0}
+.sheet.fmdl-righeblu .tot.first td:not(:first-child){border-top:2px solid var(--ac,#0777fc)}
+.sheet.fmdl-righeblu .box td{border-color:var(--ac,#0777fc)!important}
+.sheet.fmdl-piede .ft{font-style:normal;text-align:left;border-top:3px solid var(--ac,#0777fc);padding-top:12px;margin-top:auto;line-height:1.5}
+.sheet.fmdl-piede .ft .m{color:#000}
+.sheet.fmdl-piede .wm{display:none}

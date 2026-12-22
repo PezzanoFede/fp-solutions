@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Rapporti e fatture</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rapporti">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style data-src="styles/01-base.css"></style>
+<style id="fx3d" data-src="styles/02-fx3d.css"></style>
+<style id="fxscan" data-src="styles/03-fxscan.css"></style>
+<style id="fxlay" data-src="styles/04-fxlay.css"></style>
+<style id="fxlayed" data-src="styles/05-fxlayed.css"></style>
+<style id="fxek" data-src="styles/06-fxek.css"></style>
+<style id="fxekf" data-src="styles/07-fxekf.css"></style>
+<style id="fxfoto" data-src="styles/08-fxfoto.css"></style>
+<style id="fxsync" data-src="styles/09-fxsync.css"></style>
+<style id="fxarial" data-src="styles/10-fxarial.css"></style><style id="fx11" data-src="styles/11-fx11.css"></style><style id="fxmdl" data-src="styles/12-fxmdl.css"></style><style id="fxdv" data-src="styles/13-fxdv.css"></style><style id="fxmdl2" data-src="styles/14-fxmdl2.css"></style><style id="fxfmdl" data-src="styles/15-fxfmdl.css"></style><style id="fxcol" data-src="styles/16-fxcol.css"></style><style id="fxfmod" data-src="styles/17-fxfmod.css"></style><style id="fxcart" data-src="styles/18-fxcart.css"></style></head>
+<body>
+
+<style data-src="styles/19-base.css"></style>
+<nav>
+ <button id="tList" aria-current="true">Rapporti</button>
+ <button id="tSet">Impostazioni</button>
+ <button id="tMenu" class="hamb" aria-label="Menu account" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav>
+<dialog id="menu" class="drawer" aria-labelledby="mTit"><div class="dhead"><b id="mTit">Il tuo account</b><button type="button" id="mClose" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mBody" class="dbody"></div></dialog>
+<div id="msg" role="status" hidden></div>
+<div id="upd" class="upd" hidden role="status"><span>È disponibile una nuova versione dell'app.</span><button id="updGo">Aggiorna</button></div>
+<dialog id="dlgDl" class="pop" aria-labelledby="dlTit"><div class="pophead"><b id="dlTit">Scarica</b><button type="button" id="dlX" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="popbody">
+ <p class="mut" style="margin:4px 0 10px">Scegli il formato del file.</p>
+ <button type="button" class="dlopt" data-fmt="pdf"><b>PDF</b><span>Da stampare o mandare per email</span></button>
+ <button type="button" class="dlopt" data-fmt="xls"><b>Excel</b><span>File modificabile (.xlsx)</span></button>
+ <button type="button" class="dlopt" data-fmt="jpg"><b>Foto</b><span>Immagine JPG, comoda da mandare su WhatsApp</span></button>
+ <p class="mut" id="dlStato" style="margin:10px 0 0;min-height:20px" aria-live="polite"></p></div></dialog>
+<dialog id="dlgMod" class="pop" aria-labelledby="modTit"><div class="pophead"><b id="modTit">Carica modello</b><button type="button" id="modX" aria-label="Chiudi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="popbody" id="modBody"></div></dialog>
+<style data-src="styles/20-base.css"></style>
+<div id="dlg" hidden role="dialog" aria-modal="true"><div><p id="dlgT"></p><div class="rh"><button id="dlgNo">Annulla</button><button class="pri" id="dlgYes" style="background:var(--red);border-color:var(--red)">Elimina</button></div></div></div>
+
+<!-- ============ ELENCO ============ -->
+<section id="vList" class="wrap">
+ <h1>Rapporti di lavoro</h1>
+ <div class="card" id="plan"></div>
+ <div class="warn" id="setup" hidden>Prima di iniziare inserisci il nome, il logo e i dati della tua ditta: compariranno su bollettini e fatture.<br><button class="pri" id="goSet">Vai alle impostazioni</button></div>
+ <div class="warn" id="bak" hidden>Non fai un backup da più di due settimane. I rapporti sono salvati solo su questo dispositivo: se cancelli i dati del browser li perdi.<br><button id="goBak">Fai il backup ora</button></div>
+ <p class="mut" id="where">Caricamento…</p>
+ <p id="count" style="margin:4px 0 8px;font-weight:600"></p>
+ <input id="cerca" placeholder="Cerca cliente, luogo o numero" aria-label="Cerca">
+ <div class="nav3"><button id="mPrev" aria-label="Mese precedente"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mLab">Tutti i mesi</b><button id="mNext" aria-label="Mese successivo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="mAll">Tutti</button></div>
+ <div id="list" style="margin-top:10px"></div>
+ <div class="bar"><button class="pri" id="bNew">+ Nuovo rapporto</button></div>
+</section>
+
+<!-- ============ PASSO 1: COMPILA ============ -->
+<section id="vEdit" class="wrap" hidden>
+ <div class="steps"><span class="on">1 · Compila</span><span>2 · Bollettino</span><span>3 · Fattura</span></div>
+ <div class="rh"><h1 id="eTitle">Rapporto N°</h1><button class="del" id="bDel">Elimina rapporto</button></div>
+ <div class="card">
+  <div class="g2"><div><label for="num">Numero <span id="numHint"></span></label><input id="num"></div><div><label for="data">Data</label><input id="data" type="date"></div></div>
+  <div class="dstep"><button data-step="-7" aria-label="Indietro di una settimana"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><small>sett.</small></button><button data-step="-1" aria-label="Indietro di un giorno"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><small>giorno</small></button><button data-step="0">Oggi</button><button data-step="1" aria-label="Avanti di un giorno"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><small>giorno</small></button><button data-step="7" aria-label="Avanti di una settimana"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><small>sett.</small></button></div>
+  <label for="cliente">Cliente</label><input id="cliente" placeholder="Nome e cognome">
+  <div class="g2"><div><label for="luogo">Luogo</label><input id="luogo"></div><div><label for="cap">Cap</label><input id="cap" inputmode="numeric"></div></div>
+  <label for="via">Via</label><input id="via">
+ </div>
+ <div id="groups"></div>
+ <h2>Materiale di consumo</h2>
+ <div id="mats"></div>
+ <button id="addMat">+ Aggiungi materiale</button>
+ <h2>Manutenzione termopompa</h2>
+ <div class="card">
+  <div class="g2"><div><label for="manNr">Numero di manutenzioni</label><input id="manNr" inputmode="decimal"></div><div><label for="manPr">a <span class="curS">€</span></label><input id="manPr" inputmode="decimal"></div></div>
+ </div>
+ <h2>Ribassi</h2>
+ <div class="card">
+  <div class="g3"><div><label for="ribMo">Ribasso mano d'opera %</label><input id="ribMo" inputmode="decimal"></div><div><label for="ribInv">Ribasso inventario %</label><input id="ribInv" inputmode="decimal"></div><div><label for="ribMat">Ribasso materiali %</label><input id="ribMat" inputmode="decimal"></div></div>
+ </div>
+ <h2>Lavoro eseguito</h2>
+ <div class="card"><textarea id="lavoro" aria-label="Lavoro eseguito"></textarea></div>
+ <h2>Firma del cliente</h2>
+ <div class="card"><p class="mut" style="margin:0 0 8px">Fai firmare il cliente qui sotto con il dito. La firma compare sul bollettino.</p><canvas id="firma" class="firma" aria-label="Spazio per la firma del cliente"></canvas><div class="rh" style="margin-top:8px"><span class="mut" id="firmaStato"></span><button class="del" id="firmaDel">Cancella firma</button></div></div>
+ <h2>Dati per la fattura</h2>
+ <div class="card">
+  <label for="titolo">Titolo (facoltativo)</label><input id="titolo" placeholder="Es. REVISIONE TERMOPOMPA">
+  <label for="descr">Descrizione sotto il titolo (vuota = usa il lavoro eseguito)</label><textarea id="descr" style="min-height:60px"></textarea>
+  <div class="g2"><div><label for="fLuogo">Luogo fattura</label><input id="fLuogo"></div><div><label for="fData">Data fattura</label><input id="fData" type="date"></div></div>
+  <label for="fTot">Totale finale IVA inclusa (facoltativo, per arrotondare a mano)</label><input id="fTot" inputmode="decimal" placeholder="Vuoto = totale calcolato">
+ </div>
+ <div class="card tot" id="eTot"></div>
+ <div class="bar"><button id="bBack"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Elenco</button><button id="bSave">Salva</button><button class="pri" id="bGo">Bollettino <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- ============ PASSO 2: BOLLETTINO ============ -->
+<style data-src="styles/21-base.css"></style>
+<section id="vBoll" class="wrap" style="max-width:1040px" hidden>
+ <div class="steps"><span>1 · Compila</span><span class="on">2 · Bollettino</span><span class="on">3 · Fattura</span></div>
+ <p class="mut">Bollettino creato in automatico dai dati inseriti. Per cambiare qualcosa torna a «Modifica».</p>
+ <div class="fitbar"><span class="mut" id="pHint"></span><span class="fbtns"><button class="zb" data-mod="Boll">Carica modello</button><button id="pZoom" class="zb">Ingrandisci</button></span></div>
+ <button class="pri dlbig" data-dl="Boll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Scarica PDF, Excel o foto</button>
+ <div class="fitwrap" id="pWrap"><div class="paper" id="paper"></div></div>
+ <div class="bar"><button id="bEdit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Modifica</button><button class="pri" id="bFatt">Fattura <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="del delp" data-delp="1" aria-label="Elimina questo rapporto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+</section>
+
+<!-- ============ PASSO 3: FATTURA ============ -->
+<style data-src="styles/22-base.css"></style>
+<section id="vFatt" class="wrap" style="max-width:860px" hidden>
+ <div class="steps"><span>1 · Compila</span><span>2 · Bollettino</span><span class="on">3 · Fattura</span></div>
+ <div class="fitbar"><span class="zoomnote" style="margin:0">Fattura creata in automatico dal bollettino.</span><span class="fbtns"><button class="zb" data-mod="Fatt">Carica modello</button><button id="fZoom" class="zb">Ingrandisci</button></span></div>
+ <div id="fWarn"></div>
+ <button class="pri dlbig" data-dl="Fatt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Scarica PDF, Excel o foto</button>
+ <div class="sheetwrap" id="fWrap"><div class="sheet" id="sheet"></div></div>
+ <div class="bar"><button id="bBoll"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Bollettino</button><button class="pri" id="bXls" data-dl="Fatt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Scarica</button><button class="del delp" data-delp="1" aria-label="Elimina questo rapporto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+</section>
+
+<!-- ============ IMPOSTAZIONI ============ -->
+<style data-src="styles/23-base.css"></style>
+<section id="vSet" class="wrap" hidden>
+ <h1>Impostazioni</h1>
+ <p class="mut">Le tariffe valgono per i nuovi rapporti; in ogni rapporto puoi cambiarle a mano.</p>
+ <h2>Logo della ditta</h2>
+ <div class="card"><img id="logoPrev" alt="Logo" hidden style="max-width:100%;max-height:90px;display:block;margin-bottom:10px;background:#fff;padding:6px;border-radius:6px"><div class="rh" style="flex-wrap:wrap;justify-content:flex-start"><label class="btn" style="display:inline-flex;align-items:center;margin:0;color:var(--acc);font-size:15px">Carica logo (PNG o JPG)<input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp" hidden></label><button class="del" id="logoDel" hidden>Rimuovi logo</button></div><p class="mut" style="margin:8px 0 0">Meglio un logo largo su sfondo bianco o trasparente.</p></div>
+ <div class="card sg" id="setForm"></div>
+ <h2>Nomi di macchinari e noleggi</h2>
+ <div class="card"><p class="mut" style="margin:0 0 4px">Rinomina le voci come le chiami tu: i nuovi nomi valgono per i nuovi rapporti, nel bollettino e in fattura. Lascia vuoto per il nome di partenza.</p><div id="nomiForm"></div></div>
+ <h2>Valuta</h2>
+ <div class="card"><label for="s_val">Valuta di bollettini e fatture</label><select id="s_val"></select><p class="mut" style="margin:8px 0 0">Cambia il simbolo su rapporti, bollettini, fatture e file Excel. Gli importi non vengono convertiti.</p></div>
+ <h2>Backup</h2>
+ <div class="card"><p class="mut" style="margin:0 0 8px">Salva tutti i rapporti e le impostazioni in un file, per tenerli al sicuro o portarli su un altro dispositivo.</p><div class="rh" style="flex-wrap:wrap;justify-content:flex-start"><button id="bExp">Esporta backup</button><label class="btn" style="display:inline-flex;align-items:center;margin:0;color:var(--acc);font-size:15px">Importa backup<input type="file" id="bImp" accept=".json,application/json" hidden></label></div></div>
+ <h2>Elimina rapporti</h2>
+ <div class="card"><p class="mut" style="margin:0 0 8px">Cancella tutti i rapporti, anche dal tuo cloud e quindi da tutti i tuoi dispositivi. Impostazioni, logo e tariffe restano. Se vuoi tenerli, fai prima un backup.</p><button class="del" id="bDelAll" style="min-height:44px;font-size:15px">Elimina tutti i rapporti</button></div>
+ <div class="bar"><button class="pri" id="bSet">Salva impostazioni</button></div>
+</section>
+
+<script>window.FP_VER="__FP_VER__"</script>
+<script>window.FP_PLAN=__FP_PLAN__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script data-src="js/*.js"></script>
+
+
+</body>
+</html>

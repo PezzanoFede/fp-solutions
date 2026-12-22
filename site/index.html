@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FP Solutions</title>
+<meta name="claude:search" content="Sito di vendita in italiano di FP Solutions per un'app di rapporti di lavoro e fatture pensata per installatori e ditte di impianti. Il visitatore vede come si compila un rapporto con ore, materiali e noleggi, come nascono bollettino e fattura con IVA, prova l'app direttamente nella pagina, confronta tre abbonamenti (gratuito, Pro e Ultra) e chiede l'attivazione. Stile nero, bianco e blu con effetti 3D: telefono e fattura in rilievo che seguono il mouse, sfondo luminoso animato, schede dei prezzi inclinabili. Landing page software, gestionale per artigiani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#05070a);--steel:light-dark(#f1f5fa,#0c1118);--panel:light-dark(#eef3f9,#141a22);
+--ink:light-dark(#0d0f11,#f2f4f5);--mute:light-dark(#4a535b,#a9b2ba);--red:#0777fc;--line:light-dark(#c3cad0,#343a40);--dark:#000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.2vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.red{background:#0667db;border-color:#0667db;color:#fff}
+.btn.red:hover{background:var(--red);border-color:var(--red)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:24px;min-height:64px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.logo{font:700 20px "Inter Tight",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:grid;place-items:center;width:32px;height:32px;background:#000;font-style:italic;box-shadow:inset 0 -3px 0 var(--red);color:#fff;border-radius:6px;font-size:15px}
+.logo img{height:28px;width:auto;display:block}
+header .logo img{height:34px}
+.lg-d{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}
+:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}
+nav .links{display:flex;gap:22px;margin-left:auto}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--steel)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mute);font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:8px;vertical-align:middle}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:2px solid var(--ink)}
+.svc{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.svc svg{width:40px;height:40px;margin-bottom:14px}
+.svc p{color:var(--mute);margin:0 0 12px}
+.svc ul{margin:0;padding:0;list-style:none;font-size:15px}
+.svc li{padding:3px 0}
+.svc li::before{content:"— ";color:var(--red)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:28px}
+.head p{margin:0}
+
+/* process */
+.proc{background:var(--dark);color:#f2f4f5}
+.proc .lead{color:#a9b2ba}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;position:relative}
+.step{padding:0 20px 0 0}
+.step .dot{display:flex;align-items:center;gap:0;margin-bottom:18px}
+.step .dot i{width:18px;height:18px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 5px #000,0 0 0 7px var(--red)}
+.step .dot s{flex:1;height:3px;background:#3a4147;margin-left:12px}
+.step:last-child .dot s{display:none}
+.step small{color:#a9b2ba;display:block;margin-bottom:6px;font-size:14px}
+.step p{color:#c9d0d6;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:22px}.step .dot s{display:none}}
+
+/* pricing */
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.toggle button{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:var(--panel);border-radius:10px;padding:28px 24px;display:flex;flex-direction:column}
+.plan.top{background:var(--dark);color:#f2f4f5}
+.plan.top .pm,.plan.top li{color:#c9d0d6}
+.tag{align-self:flex-start;background:#0667db;color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.price{font:700 clamp(36px,4vw,46px) "Inter Tight",sans-serif;line-height:1;margin:8px 0 4px}
+.price small{font-size:16px;font-weight:600}
+.pm{color:var(--mute);font-size:15px;margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.plan li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:15px}
+.plan li::before{content:"✓";color:var(--red);font-weight:700;margin-right:10px}
+.plan li.no{opacity:.75}.plan li.no::before{content:"–"}
+.plan.top .btn{border-color:#f2f4f5;color:#f2f4f5}
+.plan.top .btn.red{border-color:#0667db;color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.feat{padding:22px 0;border-bottom:1px solid var(--line)}
+.feat h3{display:flex;gap:10px;align-items:baseline}
+.feat h3::before{content:"";flex:none;width:10px;height:10px;background:var(--red);border-radius:2px}
+.feat p{color:var(--mute);margin:0;font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.who span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:500}
+/* demo */
+.try{background:var(--steel)}
+.try .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.try ol{margin:18px 0 0;padding-left:22px}
+.try li{margin:0 0 10px}
+.try li::marker{color:var(--red);font-weight:700}
+.device{background:#000;border-radius:18px;padding:10px;box-shadow:0 20px 50px #0003}
+.device iframe{display:block;width:100%;height:min(820px,80vh);min-height:560px;border:0;border-radius:10px;background:#eef0f5}
+@media(max-width:900px){.try .in{grid-template-columns:1fr}}
+/* faq + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 32px 16px 0;font-weight:600;list-style:none;position:relative;min-height:44px}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+.contact{background:var(--steel)}
+form{background:var(--bg);border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+#done{display:none;background:var(--bg);border-radius:10px;padding:clamp(20px,3vw,32px)}
+#done pre{background:var(--panel);padding:14px;border-radius:6px;white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;overflow-x:auto}
+#done .cta{display:flex;flex-wrap:wrap;gap:10px}
+.cinfo{display:grid;gap:14px;margin-top:24px}
+.cinfo div{display:flex;gap:12px;align-items:baseline}
+.cinfo b{min-width:90px;font-size:14px;color:var(--mute);font-weight:600}
+
+footer{background:var(--dark);color:#a9b2ba;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .logo{color:#f2f4f5}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 3D / effetti ===== */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--e:cubic-bezier(.2,.7,.2,1);--glow:#0777fc}
+header{background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#0777fc,#7cc4ff);transform-origin:left;transform:scaleX(var(--p,0))}
+.btn{transition:transform .2s var(--e),box-shadow .25s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{box-shadow:0 8px 24px -8px #0777fcaa}
+.btn.red:hover{box-shadow:0 14px 34px -8px #0777fccc}
+.eyebrow{display:inline-block;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:12px;padding:5px 12px;border-radius:20px;background:color-mix(in srgb,#0777fc 12%,transparent);border:1px solid color-mix(in srgb,#0777fc 35%,transparent)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#000;color:#f2f4f5;padding-block:clamp(56px,8vw,120px)}
+.hero .lead,.hero .facts{color:#b4bfcc}
+.hero .btn:not(.red){border-color:#ffffff55;color:#fff;background:#ffffff0d;backdrop-filter:blur(6px)}
+.hero .btn:not(.red):hover{border-color:#fff;background:#ffffff1a}
+.hero .eyebrow{color:#7cc4ff;background:#0777fc22;border-color:#0777fc66}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px circle at var(--hx,70%) var(--hy,40%),#0777fc2e,transparent 60%);transition:background .2s}
+.grad{background:linear-gradient(100deg,#fff 0%,#7cc4ff 45%,#0777fc 80%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.aurora{position:absolute;inset:-20%;z-index:-2;filter:blur(70px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:48%;top:5%;background:#0777fc;opacity:.55;animation:drift1 16s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:34vw;height:34vw;left:62%;top:40%;background:#22b5ff;opacity:.35;animation:drift2 20s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:38vw;height:38vw;left:8%;top:55%;background:#1d3cff;opacity:.3;animation:drift3 18s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-14vw,10vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-20vw,-14vh) scale(.85)}}
+@keyframes drift3{to{transform:translate(16vw,-20vh) scale(1.2)}}
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:50%;z-index:-1;background-image:linear-gradient(#0777fc44 1px,transparent 1px),linear-gradient(90deg,#0777fc44 1px,transparent 1px);background-size:64px 64px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:floor 3s linear infinite}
+@keyframes floor{to{background-position:0 64px}}
+.art{perspective:1300px}
+.stage{position:relative;aspect-ratio:620/460;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-12deg));transition:transform .3s var(--e)}
+.float{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate3d(0,0,0) rotateZ(0)}50%{transform:translate3d(0,-14px,0) rotateZ(-.6deg)}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l-glow{transform:translateZ(-80px);filter:blur(18px)}
+.l-back{transform:translateZ(-20px);filter:drop-shadow(0 30px 40px #0008)}
+.l-front{transform:translateZ(90px);filter:drop-shadow(0 30px 40px #000a) drop-shadow(0 0 24px #0777fc55)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;font:600 14px Inter,sans-serif;color:#fff;white-space:nowrap;background:#0b1320b3;border:1px solid #7cc4ff55;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px -10px #000,inset 0 1px 0 #ffffff22}
+.chip i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.c1{right:-3%;top:90%;transform:translateZ(150px)}
+.c2{left:44%;top:-2%;transform:translateZ(130px)}
+.c3{left:-2%;top:86%;transform:translateZ(170px)}
+.c2 i{background:#7cc4ff;box-shadow:0 0 10px #7cc4ff}.c3 i{background:#fff;box-shadow:0 0 10px #fff}
+@media(max-width:520px){.chip{font-size:12px;padding:7px 10px}.c3{left:0}}
+
+/* marquee */
+.marquee{position:relative;background:#000;border-block:1px solid #0777fc44;overflow:hidden;padding:18px 0}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,#000,transparent)}.marquee::after{right:0;background:linear-gradient(270deg,#000,transparent)}
+.track{display:flex;width:max-content;animation:marq 30s linear infinite}
+.track span{font:700 clamp(20px,2.4vw,30px) "Inter Tight",sans-serif;color:#fff;padding:0 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:#0777fc;box-shadow:0 0 14px #0777fc;margin-left:28px}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1px #7cc4ff}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* reveal + tilt */
+.js .rv{opacity:0;translate:0 34px}
+.rv{transition:opacity .9s var(--e) var(--d,0s),translate .9s var(--e) var(--d,0s),transform .25s ease-out,box-shadow .3s,border-color .3s}
+.rv.on{opacity:1;translate:0 0}
+.tl{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+
+/* features as 3D cards */
+.feats{border-top:0;gap:18px}
+.feat{position:relative;padding:26px 24px;border-radius:18px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:linear-gradient(160deg,var(--panel),var(--bg));overflow:hidden}
+.feat:hover{border-color:#0777fc88;box-shadow:0 24px 50px -22px #0777fc88}
+.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),#0777fc2a,transparent 45%);opacity:0;transition:opacity .3s}
+.feat:hover::after{opacity:1}
+.feat h3,.feat p{transform:translateZ(30px)}
+.feat h3::before{width:12px;height:12px;border-radius:4px;box-shadow:0 0 14px #0777fc}
+.feat .num{display:block;font:700 13px Inter,sans-serif;color:var(--mute);margin-bottom:14px;letter-spacing:.1em}
+
+/* process */
+.proc{position:relative;overflow:hidden;background:radial-gradient(900px 400px at 80% 0%,#0777fc30,transparent 60%),#000}
+.step{position:relative}
+.step .dot i{animation:pulse 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #000,0 0 0 7px #0777fc,0 0 26px 8px #0777fc99}}
+.step .dot s{position:relative;overflow:hidden;text-decoration:none}
+.step .dot s::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0777fc,#7cc4ff);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--e) calc(var(--d,0s) + .3s)}
+.step.on .dot s::after{transform:scaleX(1)}
+.step h3{font-size:26px}
+
+/* demo device */
+.try{position:relative;overflow:hidden;background:radial-gradient(700px 500px at 75% 50%,#0777fc22,transparent 65%),var(--steel)}
+.devwrap{perspective:1800px}
+.device{transform:rotateX(14deg) rotateY(-18deg) scale(.92);transform-origin:center;transition:transform 1.4s var(--e),box-shadow 1.4s;box-shadow:30px 50px 90px -30px #000c,0 0 0 1px #ffffff14;border-radius:22px}
+.device.on{transform:none;box-shadow:0 40px 100px -30px #0777fc99,0 0 0 1px #ffffff14}
+
+/* pricing */
+#prezzi{position:relative}
+.plans{perspective:1400px;align-items:center}
+.plan{position:relative;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:20px;padding:32px 26px}
+.plan:hover{box-shadow:0 30px 60px -28px #0777fc77}
+.plan.top{border:2px solid transparent;background:linear-gradient(#05070a,#05070a) padding-box,conic-gradient(from var(--a),#0777fc,#9ed6ff,#0777fc 35%,#101820 55%,#0777fc) border-box;animation:spin 5s linear infinite;box-shadow:0 40px 90px -30px #0777fcaa;padding-block:44px}
+@keyframes spin{to{--a:360deg}}
+.plan .price{background:linear-gradient(180deg,currentColor 40%,color-mix(in srgb,currentColor 55%,#0777fc));-webkit-background-clip:text;background-clip:text}
+.plan.top .price{color:#fff;-webkit-text-fill-color:transparent;background:linear-gradient(120deg,#fff,#7cc4ff);-webkit-background-clip:text;background-clip:text}
+.plan>*{transform:translateZ(24px)}
+
+/* contact */
+form{border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 30px 70px -40px #0777fc88}
+input:focus,select:focus,textarea:focus{border-color:#0777fc;box-shadow:0 0 0 4px #0777fc22;outline:none}
+footer{border-top:1px solid #0777fc44}
+
+@media(prefers-reduced-motion:reduce){
+ .aurora i,.floor,.float,.grad,.track,.plan.top,.step .dot i{animation:none!important}
+ .js .rv{opacity:1;translate:none}
+ .device{transform:none}
+ .stage{transform:rotateX(4deg) rotateY(-8deg)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <nav aria-label="Principale">
+    <a class="logo" href="#top"><img class="lg-l" src="logo-chiaro.png" alt="FP Solutions" width="75" height="34"><img class="lg-d" src="logo-scuro.png" alt="FP Solutions" width="75" height="34"></a>
+    <div class="links">
+      <a href="#funzioni">Funzioni</a>
+      <a href="#come">Come funziona</a>
+      <a href="#prova">Prova</a>
+      <a href="#prezzi">Prezzi</a>
+      <a href="#faq">Domande</a>
+    </div>
+    <a class="btn red" href="#prova">Prova gratis</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero" id="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="in">
+    <div>
+      <span class="eyebrow">App per installatori</span>
+      <h1>Rapporti di lavoro e fatture, <span class="grad">senza carta</span></h1>
+      <p class="lead">Un'app per installatori e ditte di impianti: inserisci ore, materiali e noleggi in cantiere, e bollettino e fattura con IVA si preparano da soli. Inizia gratis e passa a un piano superiore quando ti servono più documenti o un tuo modello.</p>
+      <div class="cta">
+        <a class="btn red" href="#prova">Provala subito</a>
+        <a class="btn" href="#come">Guarda come funziona</a>
+      </div>
+      <div class="facts"><span>Su telefono, tablet e computer</span><span>Fattura esportabile in Excel</span><span>Piano gratuito per sempre</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="stage" id="stage"><div class="float">
+        <svg viewBox="0 0 620 460" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" class="l-glow"><path d="M70 420 C 300 380, 560 260, 600 120 C 616 60, 540 30, 420 44" fill="none" stroke="#0777fc" stroke-width="26" stroke-linecap="round" opacity=".35"/></svg>
+        <svg viewBox="0 0 620 460" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" class="l-back"><defs>
+          <linearGradient id="pap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f3"/></linearGradient>
+        </defs><path d="M70 420 C 300 380, 560 260, 600 120 C 616 60, 540 30, 420 44" fill="none" stroke="#0777fc" stroke-width="10" stroke-linecap="round" opacity=".9"/><!-- invoice sheet -->
+        <g transform="translate(250 24) rotate(4)">
+          <rect x="8" y="10" width="320" height="400" fill="#0d0f11" opacity=".18"/>
+          <rect width="320" height="400" fill="url(#pap)"/>
+          <rect x="24" y="26" width="34" height="34" rx="5" fill="#0777fc"/>
+          <rect x="68" y="30" width="120" height="10" rx="2" fill="#0d0f11"/>
+          <rect x="68" y="46" width="90" height="6" rx="3" fill="#9aa3ab"/>
+          <text x="24" y="96" font-size="17" font-weight="700" fill="#0d0f11">FATTURA</text>
+          <rect x="200" y="84" width="96" height="6" rx="3" fill="#9aa3ab"/><rect x="220" y="96" width="76" height="6" rx="3" fill="#9aa3ab"/>
+          <g font-size="10" fill="#4a535b">
+            <text x="24" y="134">Manodopera specializzata</text><text x="296" y="134" text-anchor="end">16 h</text>
+            <text x="24" y="158">Manodopera d'aiuto</text><text x="296" y="158" text-anchor="end">8 h</text>
+            <text x="24" y="182">Materiale di consumo</text><text x="296" y="182" text-anchor="end">6 voci</text>
+            <text x="24" y="206">Furgone con gru</text><text x="296" y="206" text-anchor="end">2 h</text>
+            <text x="24" y="230">Trasferta</text><text x="296" y="230" text-anchor="end">48 km</text>
+          </g>
+          <g stroke="#d5dbe0"><line x1="24" y1="142" x2="296" y2="142"/><line x1="24" y1="166" x2="296" y2="166"/><line x1="24" y1="190" x2="296" y2="190"/><line x1="24" y1="214" x2="296" y2="214"/><line x1="24" y1="238" x2="296" y2="238"/></g>
+          <text x="24" y="272" font-size="10" fill="#4a535b">IVA 22%</text>
+          <rect x="24" y="290" width="272" height="40" fill="#0d0f11"/>
+          <text x="36" y="315" font-size="10" font-weight="600" fill="#fff">TOTALE IVA INCLUSA</text>
+          <text x="284" y="316" font-size="14" font-weight="700" fill="#fff" text-anchor="end">€ 2.418,35</text>
+          <rect x="24" y="352" width="150" height="5" rx="2.5" fill="#c3cad0"/><rect x="24" y="364" width="120" height="5" rx="2.5" fill="#c3cad0"/>
+        </g>
+        </svg>
+        <svg viewBox="0 0 620 460" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif" class="l-front"><!-- arrow -->
+        <path d="M206 236 C 232 236, 236 222, 258 214" fill="none" stroke="#0777fc" stroke-width="4" stroke-linecap="round"/>
+        <path d="M250 206 L262 212 L252 222" fill="none" stroke="#0777fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- phone -->
+        <g transform="translate(40 30) rotate(-4)">
+          <rect x="8" y="12" width="176" height="368" rx="26" fill="#0d0f11" opacity=".25"/>
+          <rect width="176" height="368" rx="26" fill="#0d0f11"/>
+          <rect x="9" y="10" width="158" height="348" rx="18" fill="#fff"/>
+          <rect x="66" y="16" width="44" height="9" rx="4.5" fill="#0d0f11"/>
+          <text x="20" y="48" font-size="12" font-weight="700" fill="#0d0f11">Rapporto N° 128</text>
+          <g font-size="7" fill="#4a535b">
+            <text x="20" y="66">1 Compila</text><text x="66" y="66" fill="#9aa3ab">2 Bollettino</text><text x="120" y="66" fill="#9aa3ab">3 Fattura</text>
+          </g>
+          <rect x="20" y="70" width="34" height="2.5" fill="#0777fc"/>
+          <text x="20" y="90" font-size="8" fill="#4a535b">Cliente</text>
+          <rect x="20" y="94" width="136" height="18" rx="3" fill="#eef1f3"/>
+          <rect x="26" y="100" width="70" height="6" rx="3" fill="#0d0f11"/>
+          <text x="20" y="128" font-size="8" fill="#4a535b">Ore della settimana</text>
+          <g font-size="7" fill="#4a535b" text-anchor="middle">
+            <text x="62" y="142">Lun</text><text x="81" y="142">Mar</text><text x="100" y="142">Mer</text><text x="119" y="142">Gio</text><text x="138" y="142">Ven</text>
+          </g>
+          <g font-size="8" fill="#0d0f11">
+            <text x="20" y="158">Marco</text><text x="20" y="178">Luca</text>
+          </g>
+          <g fill="#eef1f3">
+            <rect x="53" y="148" width="18" height="14" rx="2"/><rect x="72" y="148" width="18" height="14" rx="2"/><rect x="91" y="148" width="18" height="14" rx="2"/><rect x="110" y="148" width="18" height="14" rx="2"/><rect x="129" y="148" width="18" height="14" rx="2"/>
+            <rect x="53" y="168" width="18" height="14" rx="2"/><rect x="72" y="168" width="18" height="14" rx="2"/><rect x="91" y="168" width="18" height="14" rx="2"/><rect x="110" y="168" width="18" height="14" rx="2"/><rect x="129" y="168" width="18" height="14" rx="2"/>
+          </g>
+          <g font-size="8" font-weight="600" fill="#0d0f11" text-anchor="middle">
+            <text x="62" y="158">8</text><text x="81" y="158">8</text><text x="100" y="158">—</text><text x="119" y="158">—</text><text x="138" y="158">—</text>
+            <text x="62" y="178">4</text><text x="81" y="178">4</text><text x="100" y="178">—</text><text x="119" y="178">—</text><text x="138" y="178">—</text>
+          </g>
+          <rect x="53" y="148" width="18" height="14" rx="2" fill="none" stroke="#0777fc" stroke-width="1.5"/>
+          <text x="20" y="206" font-size="8" fill="#4a535b">Materiale di consumo</text>
+          <rect x="20" y="210" width="136" height="16" rx="3" fill="#eef1f3"/><rect x="26" y="215" width="80" height="5" rx="2.5" fill="#9aa3ab"/>
+          <rect x="20" y="230" width="136" height="16" rx="3" fill="#eef1f3"/><rect x="26" y="235" width="64" height="5" rx="2.5" fill="#9aa3ab"/>
+          <text x="20" y="266" font-size="8" fill="#0777fc" font-weight="600">+ Aggiungi materiale</text>
+          <text x="20" y="288" font-size="8" fill="#4a535b">Noleggi e trasferta</text>
+          <rect x="20" y="292" width="64" height="16" rx="8" fill="#0d0f11"/><text x="52" y="303" font-size="7" fill="#fff" text-anchor="middle">Furgone gru</text>
+          <rect x="90" y="292" width="58" height="16" rx="8" fill="#d5dbe0"/><text x="119" y="303" font-size="7" fill="#0d0f11" text-anchor="middle">48 km</text>
+          <rect x="20" y="322" width="136" height="24" rx="5" fill="#0777fc"/>
+          <text x="88" y="337" font-size="9" font-weight="600" fill="#fff" text-anchor="middle">Bollettino →</text>
+        </g>
+      </svg>
+        <span class="chip c1"><i></i>IVA 22% calcolata</span>
+        <span class="chip c2"><i></i>PDF · Excel · Foto</span>
+        <span class="chip c3"><i></i>Firma del cliente</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Idraulici</span><span>Elettricisti</span><span>Termotecnici</span><span>Climatizzazione</span><span>Riscaldamento</span><span>Termopompe</span><span>Impiantisti</span><span>Sanitari</span><span>Idraulici</span><span>Elettricisti</span><span>Termotecnici</span><span>Climatizzazione</span><span>Riscaldamento</span><span>Termopompe</span><span>Impiantisti</span><span>Sanitari</span></div></div>
+
+<section class="band" id="funzioni">
+  <div class="in">
+    <div class="head rv">
+      <div><span class="eyebrow">Funzioni</span><h2>Tutto quello che finisce in fattura</h2></div>
+      <p class="lead">Pensata da chi lavora sugli impianti: le voci sono quelle che usi davvero, con le tariffe già impostate.</p>
+    </div>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="band proc" id="come">
+  <div class="in">
+    <div class="rv"><span class="eyebrow">Come funziona</span><h2>Dal cantiere alla fattura in tre passi</h2>
+    <p class="lead">Ogni passo nasce dal precedente: scrivi i dati una volta sola, l'app fa i conti.</p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band try" id="prova">
+  <div class="in">
+    <div>
+      <span class="eyebrow">Prova dal vivo</span><h2>Provala qui, gratis</h2>
+      <p class="lead">Questa è l'app vera, nella versione del piano Free. Non serve registrarsi: compila un rapporto e guarda nascere bollettino e fattura.</p>
+      <ol>
+        <li>Apri il rapporto d'esempio o tocca «+ Nuovo rapporto».</li>
+        <li>Inserisci ore, materiali e noleggi: i totali si aggiornano mentre scrivi.</li>
+        <li>Premi «Bollettino →» e poi «Fattura →».</li>
+      </ol>
+      <p class="note">I dati della prova sono di una ditta d'esempio e restano solo nel tuo browser. Le tariffe si cambiano in «Impostazioni».</p>
+      <a class="btn red" href="#prezzi">Scegli il tuo piano</a>
+    </div>
+    <div class="devwrap"><div class="device" id="device"><iframe src="demo.html" title="Prova dell'app rapporti e fatture" loading="lazy"></iframe></div></div>
+  </div>
+</section>
+
+<section class="band" id="prezzi">
+  <div class="in">
+    <div class="head">
+      <div class="rv">
+        <span class="eyebrow">Prezzi</span><h2>Scegli il tuo piano</h2>
+        <p class="lead">Abbonamento mensile, senza vincoli: cambi piano o disdici quando vuoi. Il limite conta bollettini e fatture emessi nel mese.</p>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note">Prezzi in euro al mese.</p>
+  </div>
+</section>
+
+<section class="band contact" id="contatti">
+  <div class="in two">
+    <div id="faq">
+      <h2>Domande frequenti</h2>
+      <div id="faqs"></div>
+      <div class="cinfo">
+        <div><b>Email</b><span>info@fpsolutions.example</span></div>
+        <div><b>Telefono</b><span>+41 00 000 00 00</span></div>
+        <div><b>Orari</b><span>Lun–Ven, 8:30–18:00</span></div>
+      </div>
+      <p class="note">Recapiti d'esempio: sostituiscili con i tuoi.</p>
+    </div>
+    <div>
+      <h2>Attiva il tuo piano</h2>
+      <p class="lead">Lasciaci i tuoi dati e il piano che preferisci: ti inviamo l'accesso all'app. Con Ultra ti chiediamo anche il file con il modello che vuoi.</p>
+      <form id="f" novalidate>
+        <div class="row">
+          <label>Nome e cognome<input id="name" name="name" autocomplete="name" required></label>
+          <label>Ditta<input id="company" name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label>Telefono<input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Settore<select id="sector" name="sector">
+            <option>Riscaldamento e termopompe</option><option>Sanitario</option><option>Elettrico</option><option>Climatizzazione</option><option>Altro</option>
+          </select></label>
+          <label>Operai in ditta<select id="team" name="team">
+            <option>1–2</option><option>3–5</option><option>6–10</option><option>Più di 10</option>
+          </select></label>
+        </div>
+        <label>Piano<select id="service" name="service"></select></label>
+        <label>Come gestisci oggi rapporti e fatture?<textarea id="msg" name="msg" placeholder="Es. bollettini su carta, poi fattura in Excel a fine mese"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn red" type="submit">Prepara la richiesta</button>
+      </form>
+      <div id="done" aria-live="polite">
+        <h3>Richiesta pronta</h3>
+        <p>Questa pagina non ha ancora un servizio di invio collegato: copia il testo qui sotto e mandalo per email all'indirizzo indicato.</p>
+        <pre id="out"></pre>
+        <div class="cta">
+          <button class="btn red" type="button" id="copy">Copia testo</button>
+          <button class="btn" type="button" id="again">Nuova richiesta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <a class="logo" href="#top"><img src="logo-scuro.png" alt="" width="62" height="28">FP Solutions</a>
+    <nav aria-label="Piè di pagina">
+      <a href="#funzioni">Funzioni</a><a href="#come">Come funziona</a><a href="#prova">Prova</a><a href="#prezzi">Prezzi</a><a href="#contatti">Contatti</a>
+    </nav>
+    <span>© <span id="yr"></span> FP Solutions</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const feats=[
+ ['Ore per operaio, giorno per giorno','Griglia settimanale da lunedì a sabato per ogni operaio, specializzato o aiuto. Ti sposti di un giorno o di una settimana con un tocco.'],
+ ['Materiali senza limiti','Aggiungi tutte le righe di materiale di consumo che servono, con descrizione e prezzo.'],
+ ['Noleggi, furgoni e trasferte','Pompa vuoto, pompa solare, addolcitore portatile, furgone con gru o con sponda, chilometri di trasferta: tutto già a tariffa.'],
+ ['Ribassi e IVA','Ribasso separato su mano d\'opera, inventario e materiali. IVA calcolata in automatico, con il totale che puoi correggere a mano.'],
+ ['Fattura in Excel','La fattura si scarica come file Excel, pronta da inviare al cliente o al fiduciario.'],
+ ['Archivio sempre in ordine','Rapporti divisi per mese e ricerca per cliente, luogo o numero. La numerazione può partire da dove sei arrivato con la carta.'],
+ ['Come un\'app vera','Funziona dal browser su telefono, tablet e computer, e sul computer si installa con la sua finestra e la sua icona.'],
+ ['I dati restano tuoi','I rapporti sono salvati sul tuo dispositivo. Con un clic esporti un backup in un file e lo riporti su un altro apparecchio.']
+];
+$('feats').innerHTML=feats.map(([t,d])=>`<div class="feat"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const steps=[
+ ['Passo 1','Compila','In cantiere inserisci cliente, indirizzo, ore della settimana, materiali, noleggi e il lavoro eseguito.'],
+ ['Passo 2','Bollettino','Il bollettino di lavoro si crea in automatico dai dati inseriti, pronto da mostrare al cliente.'],
+ ['Passo 3','Fattura','Dal bollettino nasce la fattura con tariffe, ribassi, IVA e totale. Puoi aggiungere un titolo e una descrizione.'],
+ ['Fatto','Scarica','Scarichi la fattura in Excel e il rapporto resta in archivio, cercabile in qualsiasi momento.']
+];
+$('steps').innerHTML=steps.map(([w,t,d])=>`<div class="step"><div class="dot"><i></i><s></s></div><small>${w}</small><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const plans=[
+ {n:'Free',d:'Per iniziare senza pensieri',p:'0',u:'per sempre',top:0,f:['Fino a 10 bollettini e fatture al mese','Un modello di bollettino e fattura già pronto','Tutte le funzioni dei rapporti','Export Excel e backup']},
+ {n:'Pro',d:'Per chi lavora tutti i giorni',p:'25',u:'al mese',top:1,f:['Fino a 50 bollettini e fatture al mese','Scegli tra diversi modelli già pronti','Tutte le funzioni dei rapporti','Export Excel e backup']},
+ {n:'Ultra',d:'I documenti come li vuoi tu',p:'35',u:'al mese',top:0,f:['Bollettini e fatture illimitati','Bollettino e fattura personalizzati','Carichi un file d\'esempio, noi creiamo il modello','Tutte le funzioni dei rapporti','Export Excel e backup']}
+];
+$('plans').innerHTML=plans.map(p=>`<div class="plan${p.top?' top':''}">${p.top?'<span class="tag">Consigliato</span>':''}<h3>${p.n}</h3><div class="pm">${p.d}</div>
+ <div class="price">${p.p} <small>€</small></div><div class="pm">${p.u}</div>
+ <ul>${p.f.map(x=>x[0]=='!'?`<li class="no">${x.slice(1)}</li>`:`<li>${x}</li>`).join('')}</ul>
+ <a class="btn${p.top?' red':''}" href="#contatti" data-plan="${p.n}">Scegli ${p.n}</a></div>`).join('');
+
+const opts=plans.map(p=>'Piano '+p.n);
+$('service').innerHTML=opts.map(o=>`<option>${o}</option>`).join('');
+$('plans').addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a)$('service').value='Piano '+a.dataset.plan});
+
+const faqs=[
+ ['Dove vengono salvati i rapporti?','Sul dispositivo che usi, nel browser o nell\'app installata. Dalle impostazioni esporti un backup in un file: consigliamo di farlo regolarmente.'],
+ ['Posso usarla su più apparecchi?','Sì. Per passare i rapporti da un apparecchio all\'altro esporti il backup su uno e lo importi sull\'altro.'],
+ ['Posso cambiare le tariffe?','Sì. Le tariffe delle impostazioni valgono per i nuovi rapporti, e in ogni singolo rapporto puoi modificarle a mano.'],
+ ['Ho ancora bollettini su carta: perdo la numerazione?','No. Scegli tu il primo numero, per esempio 11 se i primi dieci sono su carta.'],
+ ['Cosa succede se raggiungo il limite del mese?','Con Free e Pro, raggiunti 10 o 50 documenti nel mese, puoi passare subito a un piano superiore oppure aspettare il mese successivo.'],
+ ['Come funziona la personalizzazione di Ultra?','Ci carichi un file con il bollettino e la fattura come li vorresti, per esempio un PDF o un Excel che usi già, e noi li trasformiamo nel tuo modello.'],
+ ['Posso cambiare piano o disdire?','Sì, in qualsiasi momento. L\'abbonamento è mensile e senza vincoli.'],
+ ['Come arriva la fattura al cliente?','La scarichi come file Excel e la invii come preferisci, per email o stampata.']
+];
+$('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const f=$('f');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),email=$('email').value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Inserisci nome ed email validi.';return}
+ $('err').textContent='';
+ $('out').textContent=[
+  'Richiesta attivazione – app rapporti e fatture','',
+  'Nome: '+name,'Ditta: '+($('company').value.trim()||'—'),'Email: '+email,'Telefono: '+($('phone').value.trim()||'—'),
+  'Settore: '+$('sector').value,'Operai: '+$('team').value,'Piano: '+$('service').value,'','Situazione attuale:',$('msg').value.trim()||'—'
+ ].join('\n');
+ f.style.display='none';$('done').style.display='block';
+});
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copiato'}catch{$('copy').textContent='Seleziona e copia il testo'}
+});
+$('again').addEventListener('click',()=>{f.reset();$('copy').textContent='Copia testo';$('done').style.display='none';f.style.display='grid'});
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+<script>
+(()=>{
+const D=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+D.documentElement.classList.add('js');
+D.querySelectorAll('.feat').forEach((el,i)=>{el.classList.add('rv','tl');el.style.setProperty('--d',(i%4)*.08+'s');el.insertAdjacentHTML('afterbegin',`<span class="num">${String(i+1).padStart(2,'0')}</span>`)});
+D.querySelectorAll('.step').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',i*.15+'s')});
+D.querySelectorAll('.plan').forEach((el,i)=>{el.classList.add('rv','tl');el.style.setProperty('--d',i*.12+'s')});
+D.querySelectorAll('.try .in>div:first-child,#contatti .two>div').forEach(el=>el.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+D.querySelectorAll('.rv,#device').forEach(el=>io.observe(el));
+if(RM)return;
+const prog=D.getElementById('prog');let tk=0;
+addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=D.documentElement;prog.style.setProperty('--p',h.scrollTop/((h.scrollHeight-h.clientHeight)||1))})},{passive:true});
+if(!FINE)return;
+const tilt=(el,max)=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--ry',(x-.5)*max+'deg');el.style.setProperty('--rx',(.5-y)*max+'deg');el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})};
+D.querySelectorAll('.feat').forEach(el=>tilt(el,12));
+D.querySelectorAll('.plan').forEach(el=>tilt(el,9));
+const hero=D.getElementById('hero'),st=D.getElementById('stage');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;hero.style.setProperty('--hx',x*100+'%');hero.style.setProperty('--hy',y*100+'%');st.style.setProperty('--ry',(-12+(x-.5)*30)+'deg');st.style.setProperty('--rx',(6+(.5-y)*-20)+'deg')});
+hero.addEventListener('pointerleave',()=>{st.style.removeProperty('--rx');st.style.removeProperty('--ry')});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
