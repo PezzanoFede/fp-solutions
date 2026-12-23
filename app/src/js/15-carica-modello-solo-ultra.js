@@ -14,13 +14,13 @@ function drawMod(k){const m=SET['mod'+k];$('modTit').textContent='Modello '+MODN
  <div class="modbtns"><label class="btn" style="display:inline-flex;align-items:center;justify-content:center;margin:0;color:var(--acc);font-size:15px">${m?'Cambia modello (PDF)':'Scegli il file PDF'}<input type="file" id="modIn" accept="application/pdf,.pdf" hidden></label>${m&&layOn(k)?'<button type="button" class="pri" data-mx="edit">Correggi il modulo</button>':''}${m?'<button type="button" data-mx="rebuild">'+(layOn(k)?'Ricostruisci di nuovo':'Ricostruisci')+'</button><button type="button" class="del" data-mx="del">Rimuovi modello</button>':''}<button type="button" class="pri" data-mx="close">Fatto</button></div>`;
  $('modIn').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;
   if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){say('Il modello va caricato come file PDF, non come foto. Da Word o Excel: File → Salva come → PDF.');return}
-  let pf;try{say('Apro il PDF…');pf=await pdfInImmagine(f)}catch(er){console.log(er);say('Non riesco ad aprire questo PDF. Controlla di essere connesso a internet e riprova, oppure salvalo di nuovo come PDF.');return}
+  const f0=f;let pf;try{say('Apro il PDF…');pf=await pdfInImmagine(f)}catch(er){console.log(er);say('Non riesco ad aprire questo PDF. Controlla di essere connesso a internet e riprova, oppure salvalo di nuovo come PDF.');return}
   f=await (await fetch(pf.src)).blob();
   try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const sc=Math.min(1,1600/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
    const old=SET['mod'+k];SET['mod'+k]=cv.toDataURL('image/jpeg',.85);SET['mod'+k+'Parole']={font:pf.font,W:pf.W*sc,src:SET['mod'+k].length,w:pf.parole.map(p=>[p[0],+(p[1]*sc).toFixed(1),+(p[2]*sc).toFixed(1),+(p[3]*sc).toFixed(1),+(p[4]*sc).toFixed(1),p[5]])};
    try{localStorage.setItem(LSS,JSON.stringify(SET))}catch{SET['mod'+k]=old;say('Immagine troppo grande per essere salvata: prova con una foto più piccola.');return}
-   delete SET['mod'+k+'Lay'];delete SET['mod'+k+'Campi'];delete SET['mod'+k+'R'];delete SET['mod'+k+'Vista'];lsSet(LSS,SET);drawMod(k);ricostruisci(k);if(k==='Boll')drawPaper();else drawSheet();requestAnimationFrame(fit)}
+   delete SET['mod'+k+'Lay'];delete SET['mod'+k+'Campi'];delete SET['mod'+k+'R'];delete SET['mod'+k+'Vista'];delete SET['mod'+k+'Ck'];delete SET['mod'+k+'Retro'];lsSet(LSS,SET);drawMod(k);ricostruisci(k).then(()=>{if(pf.pages>1)caricaRetro(k,f0,2)});if(k==='Boll')drawPaper();else drawSheet();requestAnimationFrame(fit)}
   catch{say('Non riesco a leggere questo PDF. Prova a salvarlo di nuovo come PDF.')}};
 }
 let modK='Boll';
