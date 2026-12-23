@@ -24,7 +24,7 @@ jobs:
       - run: npm run build
       - name: Secret mancanti
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
-        run: echo "::notice::Build riuscito. Pubblicazione saltata: aggiungi i secret CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID."
+        run: echo "::notice::Build riuscito. Pubblicazione saltata, mancano i secret CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID."
       - name: App clienti (fpsolutions)
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx wrangler pages deploy dist/app --project-name fpsolutions --branch main
