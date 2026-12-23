@@ -1475,7 +1475,11 @@ function drawTpl(k){
    const al=f.al||(['netto','iva','totale','arrotondamento','totMo','totInv','totMat'].includes(f.k)?'r':['ribMo','ribInv','ribMat','manNr','num'].includes(f.k)?'c':'');
    cells.push(`<div class="tf ${al}${ml?' ml':''}" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%;font-size:${(f.lh?f.lh/1.08*PW/1654*(f.fs||1):fsz(ml?Math.min(hp,PW*.035):hp,f.fs)).toFixed(1)}px${f.lh?';line-height:'+(f.lh*PW/1654).toFixed(2)+'px':''}${f.b?';font-weight:700':''}${f.it?';font-style:italic':''}">${val(f.k,f)}</div>`);continue}
   // tabella
-  const X=f.xs,Y=f.ys,nb=Y.length-1;let rows=[];
+  const X=f.xs;let Y=f.ys,nb=Y.length-1,rows=[];
+  // più voci che righe stampate: divido lo spazio della tabella in righe più strette
+  if(f.tipo==='mat'||f.tipo==='righe'){const h0=f.head?1:0,body=nb-h0,serve=(f.tipo==='mat'?matI.length:LN.length)+1;
+   if(serve>body&&body>0){const y0=Y[h0],y1=Y[nb],minH=13/hp,fit=Math.max(body,Math.min(serve,Math.floor((y1-y0)/minH)));
+    if(fit>body){Y=Y.slice(0,h0+1);for(let i=1;i<=fit;i++)Y.push(y0+(y1-y0)*i/fit);nb=Y.length-1}}}
   if(f.tipo==='ore'){rows=f.rows.map((r,i)=>r==='giorni'?{g:1}:r==='auto'?{id:pool.shift(),auto:!(f.ink&&f.ink[i])}:S.rows[r]?{id:r,auto:!!(f.ink&&f.ink[i]===0&&S.rows[r].lab)}:{})}
   for(let r=0;r<nb;r++){const bh=(Y[r+1]-Y[r])*hp,top=f.y+Y[r]*f.h,ht=(Y[r+1]-Y[r])*f.h,fs=fsz(bh,f.fs);
    const cell=(c,html,al)=>{cells.push(`<div class="tf ${al||''}" style="left:${(f.x+X[c]*f.w).toFixed(2)}%;top:${top.toFixed(2)}%;width:${((X[c+1]-X[c])*f.w).toFixed(2)}%;height:${ht.toFixed(2)}%;font-size:${fs.toFixed(1)}px">${html}</div>`)};
