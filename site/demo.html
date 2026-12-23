@@ -2005,10 +2005,13 @@ document.addEventListener('click',e=>{if(!CKED)return;const el=$(CKED==='Boll'?'
   if(e.clientY>r.bottom)return;const sz=r.width*0.024,x=(e.clientX-r.left-sz/2)/r.width*100,y=(e.clientY-r.top-sz/2)/r.height*100;
   const u=ckU(k,pag).slice();u.push([+x.toFixed(3),+y.toFixed(3),+(sz/r.width*100).toFixed(3),+(sz/r.height*100).toFixed(3)]);ckSalva(k,pag,u,ckNo(k,pag))}
  ridisegna(k);requestAnimationFrame(()=>$(k==='Boll'?'paper':'sheet').classList.add('cked'))},true);
-drawMod=(o=>function(k){o(k);if(RB[k]||PLAN.nome!=='Ultra'||!SET['mod'+k]||!tplOn(k))return;const b=$('modBody').querySelector('.retrobox')||$('modBody').querySelector('.modbtns');if(!b)return;
- b.insertAdjacentHTML('beforebegin',`<div class="retrobox"><div><b>Caselle sul foglio</b><br><span class="mut">Le caselle da sbarrare l'app le trova da sola. Puoi aggiungerne dove vuoi, in ogni sezione del foglio, anche caselle in cui scrivere, o togliere quelle che non servono.</span></div><div class="retrobtn"><button type="button" class="pri" data-mx="cked">Aggiungi o togli caselle</button></div></div>`)})(drawMod);
-$('dlgMod').addEventListener('click',e=>{const b=e.target.closest('[data-mx="cked"]');if(!b)return;const k=modK;$('dlgMod').close();
- if(S){if(k==='Fatt'&&typeof $('bFatt')!=='undefined'&&$('vFatt')&&$('vFatt').hidden&&$('bFatt'))$('bFatt').click();ckEdit(k)}else say('Apri un rapporto e poi il '+(k==='Boll'?'bollettino':'la fattura')+' per aggiungere le caselle.')});
+
+// pulsante visibile accanto a «Carica modello», solo quando il documento è sul modulo caricato
+document.querySelectorAll('[data-mod]').forEach(b=>{const n=document.createElement('button');n.className='zb ckadd';n.dataset.ckadd=b.dataset.mod;n.hidden=true;
+ n.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Aggiungi caselle';b.after(n)});
+function ckBtn(){document.querySelectorAll('[data-ckadd]').forEach(n=>{const k=n.dataset.ckadd;n.hidden=!tplOn(k)})}
+drawPaper=(o=>function(){const r=o.apply(this,arguments);ckBtn();return r})(drawPaper);drawSheet=(o=>function(){const r=o.apply(this,arguments);ckBtn();return r})(drawSheet);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ckadd]');if(!b)return;const k=b.dataset.ckadd;if(CKED===k){ckFine();return}if(CKED)ckFine();ckEdit(k)});
 
 /* --- caselle di testo libero --- */
 document.head.insertAdjacentHTML('beforeend',`<style id="fxtxu">
