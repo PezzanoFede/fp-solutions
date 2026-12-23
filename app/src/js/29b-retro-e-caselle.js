@@ -2,7 +2,7 @@
 // Ogni pagina di un modello usa le chiavi SET['mod'+k+suffisso]. Il retro è salvato in
 // SET['mod'+k+'Retro'] con gli stessi suffissi; per leggerlo e disegnarlo lo si mette
 // per un momento al posto del fronte (pagSet) e poi si rimette il fronte.
-const PSUF=['','Parole','Lay','Campi','R','Vista','Font','Letto','Ck'];
+const PSUF=['','Parole','Lay','Campi','R','Vista','Font','Letto','Ck','CkU','CkNo','TxU'];
 const RB={};
 function pagSnap(k){const o={};PSUF.forEach(s=>{if(SET['mod'+k+s]!==undefined)o[s]=SET['mod'+k+s]});return o}
 function pagSet(k,o){PSUF.forEach(s=>{if(o[s]===undefined)delete SET['mod'+k+s];else SET['mod'+k+s]=o[s]})}
@@ -49,10 +49,21 @@ function caselleDi(k,pag){const P=pag===2?retroDi(k):pagSnap(k);if(!P||!P[''])re
   if(pag===2){const R=retroDi(k);if(R&&R['']===src)R.Ck=v}else if(SET['mod'+k]===src)SET['mod'+k+'Ck']=v;
   lsSet(LSS,SET);if(b.length)ridisegna(k)}).catch(e=>console.log(e))}
  return[]}
-function disegnaCaselle(k,el,pag){const T=el.querySelector(`.tpl[data-pag="${pag}"]`)||(pag===1?el.querySelector('.tpl'):null);if(!T)return;
- const ck=(S&&S.ck)||{};caselleDi(k,pag).forEach((b,i)=>{const key=k+pag+':'+i,on=!!ck[key];
-  T.insertAdjacentHTML('beforeend',`<button type="button" class="ckb${on?' on':''}" data-ck="${key}" aria-pressed="${on}" aria-label="Casella ${i+1}${pag===2?' del retro':''}: ${on?'sbarrata':'vuota'}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%">${on?'<i></i><i></i>':''}</button>`)})}
-document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(!b||!S)return;e.preventDefault();const k=b.dataset.ck;
+const pagDi=(k,pag)=>pag===2?retroDi(k):null;
+const ckU=(k,pag)=>{const R=pagDi(k,pag);return(R?R.CkU:SET['mod'+k+'CkU'])||[]},ckNo=(k,pag)=>{const R=pagDi(k,pag);return(R?R.CkNo:SET['mod'+k+'CkNo'])||[]};
+function ckSalva(k,pag,u,no){const R=pagDi(k,pag);if(R){R.CkU=u;R.CkNo=no}else{SET['mod'+k+'CkU']=u;SET['mod'+k+'CkNo']=no}lsSet(LSS,SET)}
+let CKED=null;
+const txU=(k,pag)=>{const R=pagDi(k,pag);return(R?R.TxU:SET['mod'+k+'TxU'])||[]};
+function txSalva(k,pag,u){const R=pagDi(k,pag);if(R)R.TxU=u;else SET['mod'+k+'TxU']=u;lsSet(LSS,SET)}
+const txId=b=>'t'+b[0].toFixed(1)+'_'+b[1].toFixed(1);
+function disegnaTesti(k,el,T,pag){const tx=(S&&S.tx)||{},ref=T.querySelector('.ek'),ff=ref?getComputedStyle(ref).fontFamily:'Arial,Helvetica,sans-serif',fs=(el.offsetWidth*11/595.3).toFixed(2);
+ txU(k,pag).forEach(b=>{const key=k+pag+':'+txId(b);T.insertAdjacentHTML('beforeend',`<span class="txu" contenteditable="true" spellcheck="false" role="textbox" aria-label="Testo libero${pag===2?' del retro':''}" data-tx="${key}" data-pag="${pag}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;min-height:${b[3]}%;font-family:${ff.replace(/"/g,"'")};font-size:${fs}px">${esc(tx[key]||'')}</span>`)})}
+function disegnaCaselle(k,el,pag){const T=el.querySelector(`.tpl[data-pag="${pag}"]`)||(pag===1?el.querySelector('.tpl'):null);if(!T)return;disegnaTesti(k,el,T,pag);
+ const ck=(S&&S.ck)||{},no=new Set(ckNo(k,pag)),L=[];caselleDi(k,pag).forEach((b,i)=>{if(!no.has(i))L.push([b,k+pag+':'+i])});
+ ckU(k,pag).forEach(b=>L.push([b,k+pag+':u'+b[0].toFixed(1)+'_'+b[1].toFixed(1)]));
+ L.forEach(([b,key],i)=>{const on=!!ck[key];
+  T.insertAdjacentHTML('beforeend',`<button type="button" class="ckb${on?' on':''}" data-ck="${key}" data-pag="${pag}" aria-pressed="${on}" aria-label="Casella ${i+1}${pag===2?' del retro':''}: ${on?'sbarrata':'vuota'}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%">${on?'<i></i><i></i>':''}</button>`)})}
+document.addEventListener('click',e=>{if(CKED)return;const b=e.target.closest('.ckb');if(!b||!S)return;e.preventDefault();const k=b.dataset.ck;
  S.ck=S.ck||{};if(S.ck[k])delete S.ck[k];else S.ck[k]=1;S.modificato=Date.now();
  const doc=b.closest('#paper')?'Boll':'Fatt',sx=$(doc==='Boll'?'pWrap':'sWrap')?.scrollLeft,sy=window.scrollY;ridisegna(doc);
  const w=$(doc==='Boll'?'pWrap':'sWrap');if(w&&sx!=null)w.scrollLeft=sx;window.scrollTo(0,sy);
@@ -110,3 +121,52 @@ dlPdf=(o=>async function(k){const el=$(k==='Boll'?'paper':'sheet'),t2=el.querySe
  pezzi.forEach(([a,z],i)=>{const c=document.createElement('canvas');c.width=cv.width;c.height=Math.max(1,z-a);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,a,cv.width,z-a,0,0,cv.width,z-a);
   if(i)doc.addPage('a4','portrait');let w=210-2*m,h=w*c.height/c.width;if(h>297-2*m){h=297-2*m;w=h*c.width/c.height}doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,m,w,h)});
  return saveFile(nomeFile(k,'pdf'),doc.output('blob'))})(dlPdf);
+
+/* --- aggiungere o togliere caselle a mano sul modello --- */
+document.head.insertAdjacentHTML('beforeend',`<style id="fxcked">
+.cked .tpl{cursor:crosshair}.cked .ckb{outline:2px solid #0777fc;background:rgba(7,119,252,.15)}.cked .ek{pointer-events:none}
+#ckBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:#0b1b33;color:#fff;font:14px/1.3 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);flex-wrap:wrap;width:max-content}
+#ckBar>span{flex:1 1 200px;min-width:0}#ckBar .tipo{flex:none}
+#ckBar button{flex:none;border:0;border-radius:10px;padding:9px 16px;background:#0777fc;color:#fff;font-weight:700;cursor:pointer}
+</style>`);
+function ckEdit(k){CKED=k;const el=$(k==='Boll'?'paper':'sheet');el.classList.add('cked');
+ if(!$('ckBar'))document.body.insertAdjacentHTML('beforeend','<div id="ckBar" role="status"><span>Tocca il foglio dove vuoi una casella da sbarrare. Tocca una casella per toglierla.</span><button type="button" id="ckFine">Fine</button></div>');
+ $('ckFine').onclick=ckFine;el.scrollIntoView({block:'start',behavior:'smooth'})}
+function ckFine(){if(!CKED)return;$(CKED==='Boll'?'paper':'sheet').classList.remove('cked');CKED=null;$('ckBar')?.remove();say('Caselle salvate.')}
+['pointerdown','mousedown'].forEach(t=>document.addEventListener(t,e=>{if(CKED&&e.target.closest('#paper,#sheet'))e.preventDefault()},true));
+document.addEventListener('click',e=>{if(!CKED)return;const el=$(CKED==='Boll'?'paper':'sheet');if(!el.contains(e.target))return;if(e.target.closest('.txu')||(CKT==='tx'&&!e.target.closest('.ckb')))return;e.preventDefault();e.stopPropagation();
+ const k=CKED,b=e.target.closest('.ckb');
+ if(b){const pag=+b.dataset.pag,key=b.dataset.ck,id=key.slice((k+pag+':').length);let u=ckU(k,pag).slice(),no=ckNo(k,pag).slice();
+  if(id[0]==='u')u=u.filter(q=>'u'+q[0].toFixed(1)+'_'+q[1].toFixed(1)!==id);else no.push(+id);ckSalva(k,pag,u,no);if(S&&S.ck)delete S.ck[key]}
+ else{const T=e.target.closest('.tpl');if(!T)return;const pag=+(T.dataset.pag||1),r=T.querySelector('.tplimg')?.getBoundingClientRect()||T.getBoundingClientRect();
+  if(e.clientY>r.bottom)return;const sz=r.width*0.024,x=(e.clientX-r.left-sz/2)/r.width*100,y=(e.clientY-r.top-sz/2)/r.height*100;
+  const u=ckU(k,pag).slice();u.push([+x.toFixed(3),+y.toFixed(3),+(sz/r.width*100).toFixed(3),+(sz/r.height*100).toFixed(3)]);ckSalva(k,pag,u,ckNo(k,pag))}
+ ridisegna(k);requestAnimationFrame(()=>$(k==='Boll'?'paper':'sheet').classList.add('cked'))},true);
+drawMod=(o=>function(k){o(k);if(RB[k]||PLAN.nome!=='Ultra'||!SET['mod'+k]||!tplOn(k))return;const b=$('modBody').querySelector('.retrobox')||$('modBody').querySelector('.modbtns');if(!b)return;
+ b.insertAdjacentHTML('beforebegin',`<div class="retrobox"><div><b>Caselle sul foglio</b><br><span class="mut">Le caselle da sbarrare l'app le trova da sola. Puoi aggiungerne dove vuoi, in ogni sezione del foglio, anche caselle in cui scrivere, o togliere quelle che non servono.</span></div><div class="retrobtn"><button type="button" class="pri" data-mx="cked">Aggiungi o togli caselle</button></div></div>`)})(drawMod);
+$('dlgMod').addEventListener('click',e=>{const b=e.target.closest('[data-mx="cked"]');if(!b)return;const k=modK;$('dlgMod').close();
+ if(S){if(k==='Fatt'&&typeof $('bFatt')!=='undefined'&&$('vFatt')&&$('vFatt').hidden&&$('bFatt'))$('bFatt').click();ckEdit(k)}else say('Apri un rapporto e poi il '+(k==='Boll'?'bollettino':'la fattura')+' per aggiungere le caselle.')});
+
+/* --- caselle di testo libero --- */
+document.head.insertAdjacentHTML('beforeend',`<style id="fxtxu">
+.txu{position:absolute;z-index:3;display:block;box-sizing:border-box;padding:0 2px;color:#000;line-height:1.15;white-space:pre-wrap;word-break:break-word;outline:1.5px dashed rgba(7,119,252,.6);outline-offset:1px;background:rgba(255,255,255,.01);cursor:text}
+.txu:focus{outline:2px solid #0777fc;background:rgba(7,119,252,.06)}
+.esporta .txu{outline:0;background:none}.cked .txu{pointer-events:auto;cursor:pointer;outline:2px solid #0777fc;background:rgba(7,119,252,.15)}
+#ckBar .tipo{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}#ckBar .tipo button{background:transparent;padding:7px 12px}#ckBar .tipo button[aria-pressed="true"]{background:#fff;color:#0b1b33}
+</style>`);
+let CKT='ck';
+document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('.txu');if(!t||!S)return;S.tx=S.tx||{};const v=t.innerText.replace(/\n$/,'');if(v)S.tx[t.dataset.tx]=v;else delete S.tx[t.dataset.tx];S.modificato=Date.now()});
+document.addEventListener('focusout',e=>{const t=e.target.closest&&e.target.closest('.txu');if(t&&S&&(S.num||'').trim())save(true)});
+// barra: scelta tra casella da sbarrare e casella di testo
+ckEdit=(o=>function(k){o(k);const bar=$('ckBar');if(!bar||bar.querySelector('.tipo'))return;CKT='ck';
+ bar.querySelector('span').textContent='Tocca il foglio dove vuoi la casella. Tocca una casella per toglierla.';
+ bar.insertAdjacentHTML('afterbegin','<div class="tipo" role="group" aria-label="Tipo di casella"><button type="button" data-ct="ck" aria-pressed="true">Da sbarrare</button><button type="button" data-ct="tx" aria-pressed="false">Da scrivere</button></div>');
+ bar.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{CKT=b.dataset.ct;bar.querySelectorAll('[data-ct]').forEach(x=>x.setAttribute('aria-pressed',x===b))})})(ckEdit);
+document.addEventListener('click',e=>{if(!CKED)return;const el=$(CKED==='Boll'?'paper':'sheet');if(!el.contains(e.target))return;const k=CKED,t=e.target.closest('.txu');
+ if(t){e.preventDefault();e.stopImmediatePropagation();const pag=+t.dataset.pag,id=t.dataset.tx.slice((k+pag+':').length);txSalva(k,pag,txU(k,pag).filter(b=>txId(b)!==id));if(S&&S.tx)delete S.tx[t.dataset.tx];
+  ridisegna(k);requestAnimationFrame(()=>el.classList.add('cked'));return}
+ if(CKT!=='tx'||e.target.closest('.ckb'))return;const T=e.target.closest('.tpl');if(!T)return;e.preventDefault();e.stopImmediatePropagation();
+ const pag=+(T.dataset.pag||1),r=T.querySelector('.tplimg')?.getBoundingClientRect()||T.getBoundingClientRect();if(e.clientY>r.bottom)return;
+ const w=Math.min(r.width*0.3,r.right-e.clientX),h=r.width*0.026,x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top-h/2)/r.height*100;
+ const u=txU(k,pag).slice();u.push([+x.toFixed(3),+y.toFixed(3),+(w/r.width*100).toFixed(3),+(h/r.height*100).toFixed(3)]);txSalva(k,pag,u);
+ ridisegna(k);requestAnimationFrame(()=>el.classList.add('cked'))},true);
