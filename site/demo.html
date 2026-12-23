@@ -1865,7 +1865,7 @@ show=(o=>function(v){const r=o.apply(this,arguments);if(v==='Edit')drawCartSel()
 // Ogni pagina di un modello usa le chiavi SET['mod'+k+suffisso]. Il retro è salvato in
 // SET['mod'+k+'Retro'] con gli stessi suffissi; per leggerlo e disegnarlo lo si mette
 // per un momento al posto del fronte (pagSet) e poi si rimette il fronte.
-const PSUF=['','Parole','Lay','Campi','R','Vista','Font','Letto','Ck','CkU','CkNo','TxU'];
+const PSUF=['','Parole','Lay','Campi','R','Vista','Font','Letto','Ck','CkU','CkNo','TxU','Ln','LnNo'];
 const RB={};
 function pagSnap(k){const o={};PSUF.forEach(s=>{if(SET['mod'+k+s]!==undefined)o[s]=SET['mod'+k+s]});return o}
 function pagSet(k,o){PSUF.forEach(s=>{if(o[s]===undefined)delete SET['mod'+k+s];else SET['mod'+k+s]=o[s]})}
@@ -1919,7 +1919,26 @@ let CKED=null;
 const txU=(k,pag)=>{const R=pagDi(k,pag);return(R?R.TxU:SET['mod'+k+'TxU'])||[]};
 function txSalva(k,pag,u){const R=pagDi(k,pag);if(R)R.TxU=u;else SET['mod'+k+'TxU']=u;lsSet(LSS,SET)}
 const txId=b=>'t'+b[0].toFixed(1)+'_'+b[1].toFixed(1);
+/* righe di scrittura del modulo: ognuna diventa una casella in cui scrivere */
+async function trovaRighe(src){const im=new Image();im.src=src;await im.decode();const g=geoModulo(im),W=g.W,H=g.H,out=[];
+ const sopra=(x1,x2,y)=>{let best=null;g.E.forEach(e=>{const yb=e.t==='u'?e.y:(e.y1||e.y);if(yb>=y-2)return;const ex1=e.t==='u'?Math.min(...e.segs.map(q=>q.x1)):e.x1,ex2=e.t==='u'?Math.max(...e.segs.map(q=>q.x2)):e.x2;if(ex2<x1||ex1>x2)return;if(best===null||yb>best)best=yb});return best};
+ g.E.filter(e=>e.t==='u').forEach(e=>e.segs.forEach(q=>{if(q.x2-q.x1<W*0.08)return;const up=sopra(q.x1,q.x2,e.y);let h=W*0.032;if(up!==null)h=Math.min(h,(e.y-up)*0.92);if(h<W*0.012)return;if(g.ink(q.x1+3,e.y-h,q.x2-3,e.y-4)>0.025)return;{let piena=0;for(let yy=Math.round(e.y)-3;yy<=e.y+3;yy++)piena=Math.max(piena,g.ink(q.x1+2,yy,q.x2-2,yy+1));if(piena<0.85)return}
+  out.push([+(q.x1/W*100).toFixed(3),+((e.y-h)/H*100).toFixed(3),+((q.x2-q.x1)/W*100).toFixed(3),+(h/H*100).toFixed(3)])}));
+ return out.slice(0,60)}
+const lnCalc={};
+function righeDi(k,pag){const P=pag===2?retroDi(k):pagSnap(k);if(!P||!P[''])return[];const src=P[''],c=P.Ln;
+ if(c&&c.v===3&&c.src===src.length&&Array.isArray(c.b))return c.b;
+ const id=k+pag+':'+src.length;if(!lnCalc[id]){lnCalc[id]=1;trovaRighe(src).then(b=>{const v={v:3,src:src.length,b};
+  if(pag===2){const R=retroDi(k);if(R&&R['']===src)R.Ln=v}else if(SET['mod'+k]===src)SET['mod'+k+'Ln']=v;
+  lsSet(LSS,SET);if(b.length)ridisegna(k)}).catch(e=>console.log(e))}
+ return[]}
+const lnNo=(k,pag)=>{const R=pagDi(k,pag);return(R?R.LnNo:SET['mod'+k+'LnNo'])||[]};
 function disegnaTesti(k,el,T,pag){const tx=(S&&S.tx)||{},ref=T.querySelector('.ek'),ff=ref?getComputedStyle(ref).fontFamily:'Arial,Helvetica,sans-serif',fs=(el.offsetWidth*11/595.3).toFixed(2);
+ {const tr=T.getBoundingClientRect(),occ=[...T.querySelectorAll('.tf,.ek')].map(x=>x.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>[(r.left-tr.left)/tr.width*100,(r.top-tr.top)/tr.height*100,(r.right-tr.left)/tr.width*100,(r.bottom-tr.top)/tr.height*100]);
+  const no=new Set(lnNo(k,pag));
+  righeDi(k,pag).forEach((b,i)=>{if(no.has(i))return;const bx2=b[0]+b[2],by2=b[1]+b[3];
+   if(occ.some(o=>{const w=Math.min(bx2,o[2])-Math.max(b[0],o[0]),h=Math.min(by2,o[3])-Math.max(b[1],o[1]);return w>0&&h>0&&w*h>0.25*b[2]*b[3]}))return;
+   const key=k+pag+':l'+i;T.insertAdjacentHTML('beforeend',`<span class="txu txl" contenteditable="true" spellcheck="false" role="textbox" aria-label="Riga da scrivere${pag===2?' del retro':''}" data-tx="${key}" data-pag="${pag}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;min-height:${b[3]}%;font-family:${ff.replace(/"/g,"'")};font-size:${fs}px">${esc(tx[key]||'')}</span>`)})}
  txU(k,pag).forEach(b=>{const key=k+pag+':'+txId(b);T.insertAdjacentHTML('beforeend',`<span class="txu" contenteditable="true" spellcheck="false" role="textbox" aria-label="Testo libero${pag===2?' del retro':''}" data-tx="${key}" data-pag="${pag}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;min-height:${b[3]}%;font-family:${ff.replace(/"/g,"'")};font-size:${fs}px">${esc(tx[key]||'')}</span>`)})}
 function disegnaCaselle(k,el,pag){const T=el.querySelector(`.tpl[data-pag="${pag}"]`)||(pag===1?el.querySelector('.tpl'):null);if(!T)return;disegnaTesti(k,el,T,pag);
  const ck=(S&&S.ck)||{},no=new Set(ckNo(k,pag)),L=[];caselleDi(k,pag).forEach((b,i)=>{if(!no.has(i))L.push([b,k+pag+':'+i])});
@@ -2016,8 +2035,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ckadd]');i
 /* --- caselle di testo libero --- */
 document.head.insertAdjacentHTML('beforeend',`<style id="fxtxu">
 .txu{position:absolute;z-index:3;display:block;box-sizing:border-box;padding:0 2px;color:#000;line-height:1.15;white-space:pre-wrap;word-break:break-word;outline:1.5px dashed rgba(7,119,252,.6);outline-offset:1px;background:rgba(255,255,255,.01);cursor:text}
+.txl{display:flex;align-items:flex-end;outline:0;border-bottom:2px solid rgba(7,119,252,.35);white-space:nowrap;overflow:hidden}.txl:focus{border-bottom-color:#0777fc}
 .txu:focus{outline:2px solid #0777fc;background:rgba(7,119,252,.06)}
-.esporta .txu{outline:0;background:none}.cked .txu{pointer-events:auto;cursor:pointer;outline:2px solid #0777fc;background:rgba(7,119,252,.15)}
+.esporta .txu{outline:0;background:none}.esporta .txl{border-bottom-color:transparent}.cked .txu{pointer-events:auto;cursor:pointer;outline:2px solid #0777fc;background:rgba(7,119,252,.15)}
 #ckBar .tipo{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}#ckBar .tipo button{background:transparent;padding:7px 12px}#ckBar .tipo button[aria-pressed="true"]{background:#fff;color:#0b1b33}
 </style>`);
 let CKT='ck';
@@ -2029,7 +2049,7 @@ ckEdit=(o=>function(k){o(k);const bar=$('ckBar');if(!bar||bar.querySelector('.ti
  bar.insertAdjacentHTML('afterbegin','<div class="tipo" role="group" aria-label="Tipo di casella"><button type="button" data-ct="ck" aria-pressed="true">Da sbarrare</button><button type="button" data-ct="tx" aria-pressed="false">Da scrivere</button></div>');
  bar.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{CKT=b.dataset.ct;bar.querySelectorAll('[data-ct]').forEach(x=>x.setAttribute('aria-pressed',x===b))})})(ckEdit);
 document.addEventListener('click',e=>{if(!CKED)return;const el=$(CKED==='Boll'?'paper':'sheet');if(!el.contains(e.target))return;const k=CKED,t=e.target.closest('.txu');
- if(t){e.preventDefault();e.stopImmediatePropagation();const pag=+t.dataset.pag,id=t.dataset.tx.slice((k+pag+':').length);txSalva(k,pag,txU(k,pag).filter(b=>txId(b)!==id));if(S&&S.tx)delete S.tx[t.dataset.tx];
+ if(t){e.preventDefault();e.stopImmediatePropagation();const pag=+t.dataset.pag,id=t.dataset.tx.slice((k+pag+':').length);if(id[0]==='l'){const R=pagDi(k,pag),no=lnNo(k,pag).concat(+id.slice(1));if(R)R.LnNo=no;else SET['mod'+k+'LnNo']=no;lsSet(LSS,SET)}else txSalva(k,pag,txU(k,pag).filter(b=>txId(b)!==id));if(S&&S.tx)delete S.tx[t.dataset.tx];
   ridisegna(k);requestAnimationFrame(()=>el.classList.add('cked'));return}
  if(CKT!=='tx'||e.target.closest('.ckb'))return;const T=e.target.closest('.tpl');if(!T)return;e.preventDefault();e.stopImmediatePropagation();
  const pag=+(T.dataset.pag||1),r=T.querySelector('.tplimg')?.getBoundingClientRect()||T.getBoundingClientRect();if(e.clientY>r.bottom)return;
