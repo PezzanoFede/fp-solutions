@@ -2069,7 +2069,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="fxtema">
 .temasel{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .temasel button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 8px;border:0;border-radius:9px;background:transparent;color:var(--fg);font-weight:600}
 .temasel button[aria-pressed="true"]{background:var(--acc);color:#fff}
-.temasel .ic{width:17px;height:17px;stroke-width:2.2}
+.temasel .ic{flex:none;width:17px;height:17px;stroke-width:2.2}
 </style>`);
 document.addEventListener('click',e=>{const b=e.target.closest('.temasel [data-tema]');if(b)temaSet(b.dataset.tema)});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>temaApplica(temaGet()));
