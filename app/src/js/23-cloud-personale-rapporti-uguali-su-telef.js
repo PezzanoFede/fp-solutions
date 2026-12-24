@@ -54,17 +54,17 @@ async function syPush(keep){
   for(const k of j.vecchie||[]){delete SY.dirty[k];rifai=true}}
  if(rifai){SY.dal=0;syScrivi();syPlan(300)}
  SY.ult=Date.now();SY.stato='ok';return true}
-async function syGo(){if(syBusy){syPlan(2000);return}if(!navigator.onLine){SY.stato='offline';syUi();return}syBusy=true;
+async function syGo(){if(!bigOk){await BIGP}if(syBusy){syPlan(2000);return}if(!navigator.onLine){SY.stato='offline';syUi();return}syBusy=true;
  try{if(SY.conto)syDiff();if(await syPull())await syPush()}catch(e){SY.stato='errore'}finally{syBusy=false;sySave();syUi()}}
 function syUi(){const t=SY.stato==='ok'?'Sincronizzato con il tuo cloud'+(SY.ult?' alle '+new Date(SY.ult).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''):SY.stato==='offline'?'Offline: le modifiche vanno nel cloud appena torni in rete.':SY.stato==='non_attivo'?'Il cloud non è ancora attivo: per ora i rapporti restano su questo dispositivo.':SY.stato==='accesso'?'Accesso scaduto: esci e rientra con il tuo codice.':SY.stato==='errore'?'Il cloud non ha risposto: riprovo tra poco.':'Collegamento al cloud…';
  const w=$('where');if(w)w.textContent=t+(SY.stato==='ok'?' · Trovi gli stessi rapporti su ogni dispositivo in cui entri con il tuo codice.':'');const m=$('mSync');if(m)m.textContent=t;
  const n=Object.keys(SY.dirty).length,b=$('syDot');if(b){b.className='sydot '+(SY.stato==='ok'&&!n?'ok':SY.stato==='ok'||SY.stato===''?'go':'ko');b.title=t}}
 Storage.prototype.setItem=function(k,v){syRaw.call(this,k,v);if(this===localStorage&&(k===LS||k===LSS))syPlan()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syGo();else{try{syDiff();sySave();if(Object.keys(SY.dirty).length)syPush(true).then(sySave)}catch{}}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syGo();else if(bigOk){try{syDiff();sySave();if(Object.keys(SY.dirty).length)syPush(true).then(sySave)}catch{}}});
 addEventListener('online',()=>syGo());addEventListener('offline',()=>{SY.stato='offline';syUi()});
 setInterval(()=>{if(document.visibilityState==='visible')syGo()},45000);
 {const n=$('tMenu');if(n)n.insertAdjacentHTML('beforebegin','<span id="syDot" class="sydot" aria-hidden="true"></span>')}
-async function syEsci(){say('Salvo i rapporti nel cloud…');let ok=false;try{ok=await Promise.race([(async()=>{if(SY.conto)syDiff();if(!(await syPull()))return false;return syPush()})(),new Promise(r=>setTimeout(()=>r(false),8000))])}catch{}
+async function syEsci(){await BIGP;say('Salvo i rapporti nel cloud…');let ok=false;try{ok=await Promise.race([(async()=>{if(SY.conto)syDiff();if(!(await syPull()))return false;return syPush()})(),new Promise(r=>setTimeout(()=>r(false),8000))])}catch{}
  sySave();if(ok&&!Object.keys(SY.dirty).length){[LS,LSS,SYK,'fp_scanlette_v1','fp_impara_v1','fp_ultimo_backup'].forEach(k=>{try{localStorage.removeItem(k)}catch{}});location.href='/esci';return}
  if(confirm('Non riesco a salvare nel cloud (forse sei offline). Vuoi uscire lo stesso? Le modifiche non salvate restano su questo dispositivo.'))location.href='/esci'}
 setTimeout(syGo,400);

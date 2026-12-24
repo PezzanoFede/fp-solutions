@@ -8,7 +8,8 @@
 // valore = JSON, oppure null se la voce è stata eliminata.
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
-const MAXV = 1900000; // una voce: al massimo ~1,9 MB
+const MAXV_D1 = 1900000; // una voce: al massimo ~1,9 MB con D1
+const MAXV_KV = 8000000; // e ~8 MB con KV (un modulo caricato può essere grande)
 const MAXN = 400;     // voci per richiesta
 
 async function contoDi(codice) {
@@ -97,7 +98,7 @@ export async function sync(req, env, piano, codice) {
       const chiave = String(v && v.chiave || '');
       if (!/^[rs]:[^\s]{1,80}$/.test(chiave)) continue;
       const valore = v.valore == null ? null : String(v.valore);
-      if (valore && valore.length > MAXV) continue;
+      if (valore && valore.length > (A === D1 ? MAXV_D1 : MAXV_KV)) continue;
       const t = Math.min(ora + 60000, Math.max(1, Number(v.t) || 1));
       pulite.push({ chiave, t, u: ora, uid: v.uid ? String(v.uid).slice(0, 80) : null, valore });
     }

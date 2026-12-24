@@ -9,7 +9,7 @@ function pagSet(k,o){PSUF.forEach(s=>{if(o[s]===undefined)delete SET['mod'+k+s];
 const retroDi=k=>{const r=SET['mod'+k+'Retro'];return PLAN.nome==='Ultra'&&r&&r['']?r:null};
 const ridisegna=k=>{if(!S)return;if(k==='Boll')drawPaper();else drawSheet();requestAnimationFrame(fit)};
 // se l'app si è chiusa a metà della lettura del retro, rimetto il fronte
-['Boll','Fatt'].forEach(k=>{const F=SET['mod'+k+'Fronte'];if(F){pagSet(k,F);delete SET['mod'+k+'Fronte'];lsSet(LSS,SET)}});
+
 
 document.head.insertAdjacentHTML('beforeend',`<style id="fxretro">
 .tpl.pag2{margin-top:18px;box-shadow:0 -10px 0 -8px #b8c3d6}

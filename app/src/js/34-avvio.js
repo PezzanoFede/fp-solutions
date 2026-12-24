@@ -1,5 +1,5 @@
 /* ---------- avvio ---------- */
-const ls=lsGet(LSS);if(ls)SET={...SET0,...ls};LOGO=SET.logo||'';
+const ls=lsGet(LSS);if(ls)SET={...SET0,...ls};LOGO=SET.logo||'';grandiAvvia();
 arc=lsGet(LS)||{};
 {let ch=0;for(const[k,r]of Object.entries(arc)){if(!r||typeof r!=='object'||Object.keys(r).every(x=>x==='salvato')){delete arc[k];ch=1;continue}if(!r.num){r.num=k;ch=1}}if(ch)lsSet(LS,arc)}
 const hot=window.claude?.hot;
