@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
+<script>try{var t=localStorage.getItem("fp_tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Demo rapporti e fatture</title>
 <meta name="claude:search" content="Versione di prova di un programma per i rapporti di lavoro di una ditta di impianti, con dati di una ditta d'esempio: si compila una scheda con cliente, ore per giorno, macchinari, noleggi e materiali, e il programma crea il bollettino e la fattura con IVA e totale. Demo del piano gratuito, fino a 10 bollettini al mese.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -2056,6 +2057,27 @@ document.addEventListener('click',e=>{if(!CKED)return;const el=$(CKED==='Boll'?'
  const w=Math.min(r.width*0.3,r.right-e.clientX),h=r.width*0.026,x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top-h/2)/r.height*100;
  const u=txU(k,pag).slice();u.push([+x.toFixed(3),+y.toFixed(3),+(w/r.width*100).toFixed(3),+(h/r.height*100).toFixed(3)]);txSalva(k,pag,u);
  ridisegna(k);requestAnimationFrame(()=>el.classList.add('cked'))},true);
+/* ---------- tema chiaro / scuro ---------- */
+const TEMI=[['auto','Automatico','Segue il telefono'],['light','Chiaro',''],['dark','Scuro','']];
+const temaGet=()=>{try{const v=localStorage.getItem('fp_tema');return v==='light'||v==='dark'?v:'auto'}catch{return'auto'}};
+function temaApplica(v){const r=document.documentElement;if(v==='light'||v==='dark')r.dataset.theme=v;else delete r.dataset.theme;
+ const scuro=v==='dark'||(v!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=scuro?'#000000':'#f2f4f8')}
+function temaSet(v){try{if(v==='auto')localStorage.removeItem('fp_tema');else localStorage.setItem('fp_tema',v)}catch{}temaApplica(v);document.querySelectorAll('.temasel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===v))}
+const ICT={auto:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'};
+const temaHtml=()=>{const v=temaGet();return`<div class="temasel" role="group" aria-label="Aspetto dell'app">${TEMI.map(([k,n])=>`<button type="button" data-tema="${k}" aria-pressed="${k===v}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICT[k]}</svg>${n}</button>`).join('')}</div>`};
+document.head.insertAdjacentHTML('beforeend',`<style id="fxtema">
+.temasel{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.temasel button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 8px;border:0;border-radius:9px;background:transparent;color:var(--fg);font-weight:600}
+.temasel button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.temasel .ic{width:17px;height:17px;stroke-width:2.2}
+</style>`);
+document.addEventListener('click',e=>{const b=e.target.closest('.temasel [data-tema]');if(b)temaSet(b.dataset.tema)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>temaApplica(temaGet()));
+temaApplica(temaGet());
+// in Impostazioni, prima della valuta
+{const h=[...document.querySelectorAll('#vSet h2')].find(x=>x.textContent.trim()==='Valuta');if(h)h.insertAdjacentHTML('beforebegin',`<h2>Aspetto</h2><div class="card">${temaHtml()}<p class="mut" style="margin:8px 0 0">«Automatico» usa il tema chiaro o scuro del telefono. Bollettino e fattura restano sempre su sfondo bianco.</p></div>`)}
+// nel menu con i tre trattini
+drawMenu=(o=>async function(){const r=await o.apply(this,arguments);const m=$('mBody');if(m&&!m.querySelector('.temasel'))m.insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:12px"><b style="display:block;margin-bottom:8px">Aspetto</b>${temaHtml()}</div>`);return r})(drawMenu);
 /* ---------- elimina tutti ---------- */
 async function delAll(){const k=Object.keys(arc).length;if(!k){say('Non ci sono rapporti da eliminare.');return}
  if(!await ask(`Eliminare tutti i ${k===1?'rapporti (1 rapporto)':k+' rapporti'} salvati su questo dispositivo? Non si può annullare: se vuoi tenerli, fai prima un backup.`))return;
