@@ -32,7 +32,7 @@ $('menu').addEventListener('click',e=>{if(e.target.id==='menu'){$('menu').close(
  else if(m==='set'){$('menu').close();$('tSet').click()}
  else if(m==='bak'){$('menu').close();$('bExp').click()}
  else if(m==='delall'){$('menu').close();delAll()}
- else if(m==='piano'){say('Per cambiare piano contatta FP Solutions: il tuo codice e i tuoi rapporti restano gli stessi.')}
+ else if(m==='piano'){say('Per cambiare piano contatta FedericoPezzanoInnovations: il tuo codice e i tuoi rapporti restano gli stessi.')}
  else if(m==='esci'){if(confirm('Vuoi uscire? I rapporti restano nel tuo cloud: li ritrovi rientrando con il codice d\'accesso, anche su un altro dispositivo.')){if(S)save(true);syEsci()}}
 });
 

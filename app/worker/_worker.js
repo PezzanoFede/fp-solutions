@@ -1,4 +1,4 @@
-// Controllo accessi FP Solutions: ogni cliente entra con un codice salvato nella lista CODICI (KV).
+// Controllo accessi FedericoPezzanoInnovations: ogni cliente entra con un codice salvato nella lista CODICI (KV).
 // Chiave = codice (maiuscolo), valore = piano: free, pro o ultra.
 import { scansiona, impara } from '../server/scansiona.js';
 import { modello } from '../server/modello.js';

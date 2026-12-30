@@ -23,7 +23,7 @@ function drawMdl(){const src=$(mdlK==='Boll'?'paper':'sheet');const W=mdlK==='Bo
  if(base)$('mdlBody').querySelectorAll('[data-th]').forEach(t=>{const c=base.cloneNode(true);ALLM().forEach(m=>c.classList.remove(mdlCls(m[0])));if(t.dataset.th!=='classico')c.classList.add(mdlCls(t.dataset.th));c.style.width=W+'px';c.style.transform='scale('+sc+')';t.appendChild(c)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mdl]');if(!b)return;mdlK=b.dataset.mdl;drawMdl();$('dlgMdl').showModal()});
 $('dlgMdl').addEventListener('click',e=>{const D=$('dlgMdl');if(e.target===D){D.close();return}
- const x=e.target.closest('[data-mdx]');if(x){if(x.dataset.mdx==='close')D.close();else{D.close();try{window.top.document.getElementById('prezzi').scrollIntoView({behavior:'smooth'})}catch{say('Per passare a Pro contatta FP Solutions: i tuoi rapporti restano gli stessi.')}}return}
+ const x=e.target.closest('[data-mdx]');if(x){if(x.dataset.mdx==='close')D.close();else{D.close();try{window.top.document.getElementById('prezzi').scrollIntoView({behavior:'smooth'})}catch{say('Per passare a Pro contatta FedericoPezzanoInnovations: i tuoi rapporti restano gli stessi.')}}return}
  const c=e.target.closest('[data-mdi]');if(!c)return;const id=c.dataset.mdi;
  if(!mdlOk()&&id!=='classico'){say('Questo modello è incluso nei piani Pro e Ultra.');return}
  if(mdlK==='Fatt')SET.stileF=id;else SET.stile=id;lsSet(LSS,SET);if(S){drawPaper();drawSheet();requestAnimationFrame(fit)}drawMdl();say('Modello «'+ALLM().find(m=>m[0]===id)[1]+'» applicato'+(mdlK==='Fatt'?' alla fattura.':'.'))});

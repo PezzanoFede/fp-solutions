@@ -34,5 +34,5 @@ function drawPlan(){const u=meseUsati(),L=PLAN.limite;
  const lb=lsGet('fp_ultimo_backup'),cr=Object.values(arc).map(r=>r.creato||r.salvato||Date.now()),first=cr.length?Math.min(...cr):0;
  $('bak').hidden=!(cr.length&&(lb?Date.now()-lb>14*864e5:Date.now()-first>7*864e5));}
 $('goSet').onclick=()=>show('Set');
-$('bNew').onclick=()=>{if(PLAN.limite&&meseUsati()>=PLAN.limite){say('Hai usato i '+PLAN.limite+' documenti del mese del piano '+PLAN.nome+'. Per continuare passa a un piano superiore: contatta FP Solutions.');return}S=blank();openEdit()};
+$('bNew').onclick=()=>{if(PLAN.limite&&meseUsati()>=PLAN.limite){say('Hai usato i '+PLAN.limite+' documenti del mese del piano '+PLAN.nome+'. Per continuare passa a un piano superiore: contatta FedericoPezzanoInnovations.');return}S=blank();openEdit()};
 

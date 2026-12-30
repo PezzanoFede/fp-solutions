@@ -28,5 +28,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(
 $('modX').onclick=()=>$('dlgMod').close();
 $('dlgMod').addEventListener('click',e=>{if(e.target.id==='dlgMod'){$('dlgMod').close();return}const b=e.target.closest('[data-mx]');if(!b)return;const a=b.dataset.mx;
  if(a==='close')$('dlgMod').close();
- else if(a==='up'){$('dlgMod').close();say('Per passare a Ultra contatta FP Solutions: i tuoi rapporti restano gli stessi.')}
+ else if(a==='up'){$('dlgMod').close();say('Per passare a Ultra contatta FedericoPezzanoInnovations: i tuoi rapporti restano gli stessi.')}
  else if(a==='del'){SET['mod'+modK]='';lsSet(LSS,SET);say('Modello rimosso.');drawMod(modK);if(modK==='Boll')drawPaper();else drawSheet();requestAnimationFrame(fit)}});
